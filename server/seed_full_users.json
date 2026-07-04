@@ -1,0 +1,110 @@
+[
+  {
+    "id": 2001,
+    "name": "Admin User",
+    "displayName": "Site Admin",
+    "username": "admin",
+    "password": "adminpass",
+    "role": "Admin",
+    "contactEmail": "admin@example.com"
+  },
+  {
+    "id": 2002,
+    "name": "Director User",
+    "displayName": "Director",
+    "username": "director",
+    "password": "directorpass",
+    "role": "Admin",
+    "contactEmail": "director@example.com"
+  },
+  {
+    "id": 2003,
+    "name": "Olivia Instructor",
+    "displayName": "Olivia",
+    "username": "olivia",
+    "password": "instrpass",
+    "role": "Instructor",
+    "contactEmail": "olivia@nhc.com"
+  },
+  {
+    "id": 2004,
+    "name": "Daniel Instructor",
+    "displayName": "Daniel",
+    "username": "daniel",
+    "password": "instrpass",
+    "role": "Instructor",
+    "contactEmail": "daniel@nhc.com"
+  },
+  {
+    "id": 2005,
+    "name": "Student 1",
+    "displayName": "Student 1",
+    "username": "student1",
+    "password": "studentpass",
+    "role": "Student",
+    "contactEmail": "student1@example.com"
+  },
+  {
+    "id": 2006,
+    "name": "Student 2",
+    "displayName": "Student 2",
+    "username": "student2",
+    "password": "studentpass",
+    "role": "Student",
+    "contactEmail": "student2@example.com"
+  },
+  {
+    "id": 2007,
+    "name": "Student 3",
+    "displayName": "Student 3",
+    "username": "student3",
+    "password": "studentpass",
+    "role": "Student",
+    "contactEmail": "student3@example.com"
+  },
+  {
+    "id": 2008,
+    "name": "Student 4",
+    "displayName": "Student 4",
+    "username": "student4",
+    "password": "studentpass",
+    "role": "Student",
+    "contactEmail": "student4@example.com"
+  },
+  {
+    "id": 2009,
+    "name": "Student 5",
+    "displayName": "Student 5",
+    "username": "student5",
+    "password": "studentpass",
+    "role": "Student",
+    "contactEmail": "student5@example.com"
+  },
+  {
+    "id": 2010,
+    "name": "Student 6",
+    "displayName": "Student 6",
+    "username": "student6",
+    "password": "studentpass",
+    "role": "Student",
+    "contactEmail": "student6@example.com"
+  },
+  {
+    "id": 2011,
+    "name": "Student 7",
+    "displayName": "Student 7",
+    "username": "student7",
+    "password": "studentpass",
+    "role": "Student",
+    "contactEmail": "student7@example.com"
+  },
+  {
+    "id": 2012,
+    "name": "Student 8",
+    "displayName": "Student 8",
+    "username": "student8",
+    "password": "studentpass",
+    "role": "Student",
+    "contactEmail": "student8@example.com"
+  }
+]

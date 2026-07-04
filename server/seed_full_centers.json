@@ -1,0 +1,104 @@
+[
+  {
+    "name": "Ikeja",
+    "city": "Ikeja",
+    "code": "C300",
+    "active": true
+  },
+  {
+    "name": "Akoka",
+    "city": "Akoka",
+    "code": "C301",
+    "active": true
+  },
+  {
+    "name": "Ajah",
+    "city": "Ajah",
+    "code": "C302",
+    "active": true
+  },
+  {
+    "name": "Lekki",
+    "city": "Lekki",
+    "code": "C303",
+    "active": true
+  },
+  {
+    "name": "Festac",
+    "city": "Festac",
+    "code": "C304",
+    "active": true
+  },
+  {
+    "name": "Surulere",
+    "city": "Surulere",
+    "code": "C305",
+    "active": true
+  },
+  {
+    "name": "Egbeda",
+    "city": "Egbeda",
+    "code": "C306",
+    "active": true
+  },
+  {
+    "name": "Ikorodu",
+    "city": "Ikorodu",
+    "code": "C307",
+    "active": true
+  },
+  {
+    "name": "Abeokuta",
+    "city": "Abeokuta",
+    "code": "C308",
+    "active": true
+  },
+  {
+    "name": "Akure 1",
+    "city": "Akure",
+    "code": "C309",
+    "active": true
+  },
+  {
+    "name": "Akure 2",
+    "city": "Akure",
+    "code": "C310",
+    "active": true
+  },
+  {
+    "name": "Ado-Ekiti",
+    "city": "Ado-Ekiti",
+    "code": "C311",
+    "active": true
+  },
+  {
+    "name": "Akute",
+    "city": "Akute",
+    "code": "C312",
+    "active": true
+  },
+  {
+    "name": "Abuja",
+    "city": "Abuja",
+    "code": "C313",
+    "active": true
+  },
+  {
+    "name": "Ibadan",
+    "city": "Ibadan",
+    "code": "C314",
+    "active": true
+  },
+  {
+    "name": "Ogbomoso",
+    "city": "Ogbomoso",
+    "code": "C315",
+    "active": true
+  },
+  {
+    "name": "Port Harcourt",
+    "city": "Port",
+    "code": "C316",
+    "active": true
+  }
+]

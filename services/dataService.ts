@@ -1,5 +1,5 @@
 
-import { User, Course, Progress, ChatSession } from '../types';
+import { User, Course, Progress, ChatSession, ClassSession } from '../types';
 import { INITIAL_USERS, INITIAL_COURSES, INITIAL_PROGRESS } from '../initialData';
 
 // The API URL matches the port defined in server/server.js
@@ -12,9 +12,11 @@ const getLocalData = () => {
     console.log("Mode: Offline (LocalStorage)");
     const users = JSON.parse(localStorage.getItem('smart_lms_users') || JSON.stringify(INITIAL_USERS));
     const courses = JSON.parse(localStorage.getItem('smart_lms_courses') || JSON.stringify(INITIAL_COURSES));
+    const classes = JSON.parse(localStorage.getItem('smart_lms_classes') || '[]');
     const progress = JSON.parse(localStorage.getItem('smart_lms_progress') || JSON.stringify(INITIAL_PROGRESS));
     const chatSessions = JSON.parse(localStorage.getItem('smart_lms_chats') || '[]');
-    return { users, courses, progress, chatSessions };
+    const weeklyLogs = JSON.parse(localStorage.getItem('smart_lms_weekly_logs') || '[]');
+    return { users, courses, classes, progress, chatSessions, weeklyLogs };
 };
 
 /**
@@ -72,6 +74,7 @@ export const dataService = {
                     courses: seededData.courses || [], 
                     progress: seededData.progress || [], 
                     chatSessions: seededData.chats || [],
+                    weeklyLogs: seededData.weeklyLogs || [],
                     mode: 'online'
                 };
             }
@@ -79,8 +82,10 @@ export const dataService = {
             return { 
                 users: data.users || [], 
                 courses: data.courses || [], 
+                classes: data.classes || [],
                 progress: data.progress || [], 
                 chatSessions: data.chats || [],
+                weeklyLogs: data.weeklyLogs || [],
                 mode: 'online'
             };
 
@@ -88,6 +93,58 @@ export const dataService = {
             console.warn("Backend unreachable (node server.js not running?). Switching to Offline Mode.");
             const localData = getLocalData();
             return { ...localData, mode: 'offline' };
+        }
+    },
+
+    // --- Weekly Logs CRUD ---
+    async saveWeeklyLog(log: any) {
+        try {
+            return await safeFetch('/weeklylogs', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(log)
+            });
+        } catch (e) {
+            const { weeklyLogs } = getLocalData();
+            const updated = [...weeklyLogs, log];
+            saveLocalItem('smart_lms_weekly_logs', updated);
+            return log;
+        }
+    },
+
+    async getWeeklyLogs() {
+        try {
+            return await safeFetch('/weeklylogs');
+        } catch (e) {
+            const { weeklyLogs } = getLocalData();
+            return weeklyLogs;
+        }
+    },
+
+    // --- Feedback CRUD ---
+    async submitFeedback(feedback: any) {
+        try {
+            return await safeFetch('/feedback', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(feedback)
+            });
+        } catch (e) {
+            // Offline fallback: append to local storage
+            const { weeklyLogs, users, courses, progress, chatSessions } = getLocalData();
+            const stored = JSON.parse(localStorage.getItem('smart_lms_feedback') || '[]');
+            const updated = [...stored, feedback];
+            saveLocalItem('smart_lms_feedback', updated);
+            return feedback;
+        }
+    },
+
+    async getFeedback() {
+        try {
+            return await safeFetch('/feedback');
+        } catch (e) {
+            const local = JSON.parse(localStorage.getItem('smart_lms_feedback') || '[]');
+            return local;
         }
     },
 
@@ -170,6 +227,54 @@ export const dataService = {
             const { courses } = getLocalData();
             const updated = courses.filter((c: Course) => c.id !== courseId);
             saveLocalItem('smart_lms_courses', updated);
+        }
+    },
+
+    // --- Class Sessions CRUD ---
+    async fetchClasses() {
+        try {
+            return await safeFetch('/classes');
+        } catch (e) {
+            const local = JSON.parse(localStorage.getItem('smart_lms_classes') || '[]');
+            return local;
+        }
+    },
+
+    async addClassSession(classSession: ClassSession) {
+        try {
+            return await safeFetch('/classes', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(classSession)
+            });
+        } catch (e) {
+            const stored = JSON.parse(localStorage.getItem('smart_lms_classes') || '[]');
+            const updated = [...stored, classSession];
+            saveLocalItem('smart_lms_classes', updated);
+            return classSession;
+        }
+    },
+
+    async registerStudentToClass(classId: number, studentId: number) {
+        try {
+            return await safeFetch(`/classes/${classId}/register`, {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ studentId })
+            });
+        } catch (e) {
+            const classes = JSON.parse(localStorage.getItem('smart_lms_classes') || '[]');
+            const updated = classes.map((cls: ClassSession) => {
+                if (cls.id === classId) {
+                    const registered = cls.registeredStudentIds || [];
+                    if (!registered.includes(studentId)) {
+                        return { ...cls, registeredStudentIds: [...registered, studentId] };
+                    }
+                }
+                return cls;
+            });
+            saveLocalItem('smart_lms_classes', updated);
+            return updated.find((cls: ClassSession) => cls.id === classId);
         }
     },
 

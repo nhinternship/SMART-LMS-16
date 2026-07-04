@@ -1,0 +1,42 @@
+[
+  {
+    "id": 101,
+    "title": "Data Analytics",
+    "description": "Intro to data analysis using Excel and SQL",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 102,
+    "title": "Full Stack Web Development",
+    "description": "HTML, CSS, JS, Node, React",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 103,
+    "title": "Graphic Design",
+    "description": "Adobe Suite and UI principles",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 104,
+    "title": "Digital Marketing",
+    "description": "SEO, SEM and social media marketing",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 105,
+    "title": "Mobile App Development",
+    "description": "React Native and Flutter basics",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  }
+]

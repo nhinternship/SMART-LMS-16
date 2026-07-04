@@ -1,11 +1,12 @@
 
 import React, { useState, useMemo } from 'react';
-import { User, Course, Lesson, Progress, ChatSession, Role } from '../types';
+import { User, Course, Lesson, Progress, ChatSession, Role, WeeklyLog } from '../types';
 import CourseCard from './CourseCard';
-import { PlusIcon, BookOpenIcon, ChatBubbleLeftRightIcon, ShieldCheckIcon } from './icons';
+import { PlusIcon, BookOpenIcon, ChatBubbleLeftRightIcon, ShieldCheckIcon, ChartBarIcon } from './icons';
 import CreateCourseModal from './CreateCourseModal';
 import InstructorCourseDetail from './InstructorCourseDetail';
 import ChatWindow from './ChatWindow';
+import WeeklyReportForm from './WeeklyReportForm';
 
 interface InstructorDashboardProps {
   user: User;
@@ -13,14 +14,16 @@ interface InstructorDashboardProps {
   allUsers: User[];
   allProgress: Progress[];
   chatSessions: ChatSession[];
+  weeklyLogs: WeeklyLog[];
   onAddCourse: (courseData: { title: string; description: string; lessons: Pick<Lesson, 'title' | 'type' | 'content'>[] }, instructorId: number) => void;
   onSendMessage: (courseId: number, studentId: number, content: string, senderId: number) => void;
+  onAddWeeklyLog: (log: WeeklyLog) => Promise<void>;
 }
 
-const InstructorDashboard: React.FC<InstructorDashboardProps> = ({ user, allCourses, allUsers, allProgress, chatSessions, onAddCourse, onSendMessage }) => {
+const InstructorDashboard: React.FC<InstructorDashboardProps> = ({ user, allCourses, allUsers, allProgress, chatSessions, weeklyLogs, onAddCourse, onSendMessage, onAddWeeklyLog }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
-  const [activeTab, setActiveTab] = useState<'courses' | 'chats'>('courses');
+  const [activeTab, setActiveTab] = useState<'courses' | 'chats' | 'weekly'>('courses');
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const [showAdminChat, setShowAdminChat] = useState(false);
 
@@ -29,15 +32,24 @@ const InstructorDashboard: React.FC<InstructorDashboardProps> = ({ user, allCour
     return { instructorCourses: courses };
   }, [allCourses, user.id]);
 
+  const myCourseIds = useMemo(() => instructorCourses.map(c => c.id), [instructorCourses]);
+
   const myChats = useMemo(() => {
       // Filter out Admin chats (Course ID 0) from the main student list
-      const courseIds = instructorCourses.map(c => c.id);
-      return chatSessions.filter(s => courseIds.includes(s.courseId)).sort((a, b) => new Date(b.lastMessageAt).getTime() - new Date(a.lastMessageAt).getTime());
-  }, [chatSessions, instructorCourses]);
+      return chatSessions.filter(s => myCourseIds.includes(s.courseId)).sort((a, b) => new Date(b.lastMessageAt).getTime() - new Date(a.lastMessageAt).getTime());
+  }, [chatSessions, myCourseIds]);
+
+  const myWeeklyLogs = useMemo(() => {
+      return weeklyLogs.filter(log => myCourseIds.includes(log.courseId)).sort((a, b) => b.weekNumber - a.weekNumber);
+  }, [weeklyLogs, myCourseIds]);
 
   const handleCreateCourse = (courseData: { title: string; description: string; lessons: Pick<Lesson, 'title' | 'type' | 'content'>[] }) => {
     onAddCourse(courseData, user.id);
     setIsModalOpen(false);
+  };
+
+  const handleSaveWeeklyLog = async (log: any) => {
+      await onAddWeeklyLog(log);
   };
 
   // Admin Chat Session logic
@@ -163,12 +175,57 @@ const InstructorDashboard: React.FC<InstructorDashboardProps> = ({ user, allCour
                 <ChatBubbleLeftRightIcon className={`-ml-0.5 mr-2 h-5 w-5 ${activeTab === 'chats' ? 'text-indigo-500' : 'text-gray-400 group-hover:text-gray-500'}`} />
                 <span>Student Messages</span>
             </button>
+             <button
+                onClick={() => setActiveTab('weekly')}
+                className={`group inline-flex items-center py-4 px-1 border-b-2 font-medium text-sm relative ${activeTab === 'weekly' ? 'border-indigo-500 text-indigo-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'}`}
+            >
+                <ChartBarIcon className={`-ml-0.5 mr-2 h-5 w-5 ${activeTab === 'weekly' ? 'text-indigo-500' : 'text-gray-400 group-hover:text-gray-500'}`} />
+                <span>Weekly Reports</span>
+            </button>
         </nav>
       </div>
 
        <div className="mt-8">
           {activeTab === 'courses' && renderCoursesTab()}
           {activeTab === 'chats' && renderChatsTab()}
+          {activeTab === 'weekly' && (
+              <div className="animate-fade-in space-y-8">
+                <div>
+                  <h3 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-6">Weekly Reports</h3>
+                  <WeeklyReportForm
+                    courses={instructorCourses}
+                    weeklyLogs={weeklyLogs}
+                    onSave={handleSaveWeeklyLog}
+                  />
+                </div>
+                <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+                  <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Submitted Reports</h4>
+                  {myWeeklyLogs.length > 0 ? (
+                    <div className="space-y-4">
+                      {myWeeklyLogs.map(log => (
+                        <div key={log.id} className="rounded-2xl border border-gray-200 dark:border-gray-700 p-4 bg-gray-50 dark:bg-gray-900">
+                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <div>
+                              <p className="font-semibold text-gray-900 dark:text-white">{instructorCourses.find(c => c.id === log.courseId)?.title || 'Unknown Course'}</p>
+                              <p className="text-sm text-gray-500 dark:text-gray-400">Week {log.weekNumber} · {new Date(log.submittedAt).toLocaleDateString()}</p>
+                            </div>
+                            <span className="inline-flex rounded-full bg-indigo-100 text-indigo-700 px-3 py-1 text-sm font-medium dark:bg-indigo-900/40 dark:text-indigo-200">{log.hoursLogged} hrs</span>
+                          </div>
+                          <div className="mt-3 text-sm text-gray-600 dark:text-gray-300">
+                            <p><span className="font-medium text-gray-900 dark:text-white">Modules Covered:</span> {log.modulesCoveredThisWeek.join(', ') || 'No modules listed'}</p>
+                            <p className="mt-2"><span className="font-medium text-gray-900 dark:text-white">Challenges:</span> {log.challenges || 'None reported'}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 p-8 text-center text-gray-500 dark:text-gray-400">
+                      No weekly reports have been submitted yet for your courses.
+                    </div>
+                  )}
+                </div>
+              </div>
+          )}
       </div>
 
       {activeSession && activeSessionId && (

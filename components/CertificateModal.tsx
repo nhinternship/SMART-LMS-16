@@ -1,5 +1,5 @@
 import React from 'react';
-import { AwardIcon, XCircleIcon } from './icons';
+import { XCircleIcon } from './icons';
 
 interface CertificateModalProps {
   studentName: string;
@@ -62,8 +62,8 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ studentName, course
           
           {/* Decorative Header */}
           <div className="mb-8">
-             <div className="flex justify-center">
-                <AwardIcon className="w-20 h-20 text-indigo-600 mb-4 animate-bounce-slow" />
+             <div className="flex justify-center mb-4">
+                <img src="/logo.png" alt="New Horizons" className="h-16 object-contain" />
              </div>
              <h1 className="text-5xl font-serif font-bold text-gray-900 uppercase tracking-widest mb-2">Certificate</h1>
              <p className="text-xl font-serif italic text-gray-600">of Completion</p>
@@ -110,7 +110,7 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ studentName, course
           </div>
 
            <div className="mt-12 text-xs text-gray-400">
-               Verified by Smart LMS AI-Enhanced Platform • ID: {Math.random().toString(36).substr(2, 9).toUpperCase()}
+               Verified by New Horizons LMS • ID: {Math.random().toString(36).substr(2, 9).toUpperCase()}
            </div>
         </div>
         

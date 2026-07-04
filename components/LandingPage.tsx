@@ -16,6 +16,19 @@ const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-200 font-sans">
+      {/* Top Nav */}
+      <nav className="sticky top-0 z-40 bg-white/95 dark:bg-gray-800/95 backdrop-blur border-b border-gray-100 dark:border-gray-700">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <img src="/logo.png" alt="New Horizons" className="h-9 object-contain" />
+          <button
+            onClick={onGetStarted}
+            className="px-5 py-2 rounded-md text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
+          >
+            Sign In
+          </button>
+        </div>
+      </nav>
+
       {/* 1. Hero Section */}
       <header className="relative bg-white dark:bg-gray-800 overflow-hidden">
         <div className="max-w-7xl mx-auto">
@@ -23,13 +36,13 @@ const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
             <main className="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
               <div className="sm:text-center lg:text-left">
                 <h1 className="text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white sm:text-5xl md:text-6xl">
-                  <span className="block xl:inline">The Smart LMS that</span>{' '}
-                  <span className="block text-indigo-600 dark:text-indigo-400 xl:inline">Adapts to You</span>
+                  <span className="block xl:inline">New Horizons LMS —</span>{' '}
+                  <span className="block text-indigo-600 dark:text-indigo-400 xl:inline">Learn What Earns</span>
                 </h1>
                 <p className="mt-3 text-base text-gray-700 dark:text-gray-300 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
                   Experience education evolved. Our AI-Enhanced Learning Management System monitors your progress, understands your style, and rewrites course content just for you.
                 </p>
-                <div className="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
+                <div className="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start gap-3">
                   <div className="rounded-md shadow">
                     <button
                       onClick={onGetStarted}
@@ -46,6 +59,14 @@ const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                     >
                       View Dashboard
                     </button>
+                  </div>
+                  <div className="mt-3 sm:mt-0 sm:ml-3">
+                    <a
+                      href="/weekly-feedback.html"
+                      className="w-full inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-slate-700 hover:bg-slate-800 md:py-4 md:text-lg transition-all"
+                    >
+                      Weekly Feedback Form
+                    </a>
                   </div>
                 </div>
               </div>
@@ -79,7 +100,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
       {/* 2. About the LMS */}
       <section className="py-16 bg-white dark:bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">About Smart LMS</h2>
+          <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">About New Horizons LMS</h2>
           <p className="mt-4 max-w-2xl mx-auto text-xl text-gray-600 dark:text-gray-300">
             We bridge the gap between static content and individual potential. Designed for students who learn differently and instructors who want to reach everyone.
           </p>
@@ -340,12 +361,11 @@ const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
       <footer className="bg-gray-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="col-span-1 md:col-span-2">
-                <span className="text-2xl font-bold text-indigo-400 flex items-center mb-4">
-                    <AcademicCapIcon className="w-8 h-8 mr-2" />
-                    Smart LMS
+                <span className="flex items-center mb-4 bg-white rounded-lg p-2 inline-flex w-fit">
+                    <img src="/logo.png" alt="New Horizons" className="h-8 object-contain" />
                 </span>
                 <p className="text-gray-300 text-sm max-w-sm">
-                    Empowering learners through Artificial Intelligence. Personalized education for everyone, everywhere.
+                    Empowering learners through AI-enhanced training. New Horizons Computer Learning Centers — Learn What Earns.
                 </p>
             </div>
             <div>
@@ -366,7 +386,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
             </div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-8 border-t border-gray-800 text-center text-gray-400 text-sm">
-            &copy; {new Date().getFullYear()} Smart LMS. All rights reserved.
+            &copy; {new Date().getFullYear()} New Horizons Computer Learning Centers. All rights reserved.
         </div>
       </footer>
 

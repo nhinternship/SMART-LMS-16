@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Festac",
+    "city": "Festac",
+    "code": "C100",
+    "active": true
+  },
+  {
+    "name": "Ikorodu",
+    "city": "Ikorodu",
+    "code": "C101",
+    "active": true
+  },
+  {
+    "name": "Egbeda",
+    "city": "Egbeda",
+    "code": "C102",
+    "active": true
+  },
+  {
+    "name": "Lekki",
+    "city": "Lekki",
+    "code": "C103",
+    "active": true
+  },
+  {
+    "name": "Ikeja",
+    "city": "Ikeja",
+    "code": "C104",
+    "active": true
+  },
+  {
+    "name": "Akoka",
+    "city": "Akoka",
+    "code": "C105",
+    "active": true
+  },
+  {
+    "name": "Surulere",
+    "city": "Surulere",
+    "code": "C106",
+    "active": true
+  },
+  {
+    "name": "Abuja",
+    "city": "Abuja",
+    "code": "C107",
+    "active": true
+  },
+  {
+    "name": "Ibadan",
+    "city": "Ibadan",
+    "code": "C108",
+    "active": true
+  },
+  {
+    "name": "Abeokuta",
+    "city": "Abeokuta",
+    "code": "C109",
+    "active": true
+  },
+  {
+    "name": "Ogbomoso",
+    "city": "Ogbomoso",
+    "code": "C110",
+    "active": true
+  },
+  {
+    "name": "Akure",
+    "city": "Akure",
+    "code": "C111",
+    "active": true
+  },
+  {
+    "name": "Ado-Ekiti",
+    "city": "Ado-Ekiti",
+    "code": "C112",
+    "active": true
+  },
+  {
+    "name": "Port Harcourt",
+    "city": "Port Harcourt",
+    "code": "C113",
+    "active": true
+  }
+]

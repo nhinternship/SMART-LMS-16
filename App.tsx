@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { User, Role, Course, Progress, Lesson, Query, QueryStatus, ChatSession, ChatMessage, UserPreferences } from './types';
+import { User, Role, Course, Progress, Lesson, Query, QueryStatus, ChatSession, ChatMessage, UserPreferences, ClassSession } from './types';
 import LoginScreen from './components/LoginScreen';
 import StudentDashboard from './components/StudentDashboard';
 import InstructorDashboard from './components/InstructorDashboard';
@@ -9,6 +9,7 @@ import UserProfileModal from './components/UserProfileModal';
 import LearningPreferencesModal from './components/LearningPreferencesModal';
 import LandingPage from './components/LandingPage';
 import { dataService } from './services/dataService';
+import { WeeklyLog } from './types';
 
 const App: React.FC = () => {
   const [showLanding, setShowLanding] = useState(true);
@@ -19,8 +20,10 @@ const App: React.FC = () => {
   // --- State Initialization ---
   const [users, setUsers] = useState<User[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
+  const [classes, setClasses] = useState<ClassSession[]>([]);
   const [progress, setProgress] = useState<Progress[]>([]);
   const [chatSessions, setChatSessions] = useState<ChatSession[]>([]);
+  const [weeklyLogs, setWeeklyLogs] = useState<WeeklyLog[]>([]);
 
   // --- Load Data Effect ---
   useEffect(() => {
@@ -30,8 +33,10 @@ const App: React.FC = () => {
         const data = await dataService.fetchAllData();
         setUsers(data.users);
         setCourses(data.courses);
+        setClasses(data.classes || []);
         setProgress(data.progress);
         setChatSessions(data.chatSessions);
+        setWeeklyLogs(data.weeklyLogs || []);
         setServerStatus(data.mode as 'online' | 'offline');
       } catch (error) {
         console.error("Failed to load data", error);
@@ -318,6 +323,64 @@ const App: React.FC = () => {
       dataService.updateCourse(updatedCourse);
   };
 
+  const handleAddClassSession = async (classSession: Omit<ClassSession, 'id' | 'registeredStudentIds'>) => {
+      const newClass: ClassSession = {
+          ...classSession,
+          id: Date.now(),
+          registeredStudentIds: []
+      };
+      setClasses(prev => [...prev, newClass]);
+      try {
+          const saved = await dataService.addClassSession(newClass);
+          if (saved && saved.id) {
+              setClasses(prev => prev.map(cls => cls.id === newClass.id ? saved : cls));
+          }
+      } catch (error) {
+          console.warn('Unable to persist class session to backend, saved locally.', error);
+      }
+  };
+
+  const handleRegisterStudentToClass = async (classId: number, studentId: number) => {
+      const classToRegister = classes.find(cls => cls.id === classId);
+      if (!classToRegister) return;
+
+      const courseId = classToRegister.courseId;
+      setClasses(prev => prev.map(cls => {
+          if (cls.id === classId) {
+              const registered = cls.registeredStudentIds || [];
+              return {
+                  ...cls,
+                  registeredStudentIds: registered.includes(studentId) ? registered : [...registered, studentId]
+              };
+          }
+          return cls;
+      }));
+
+      setUsers(prev => prev.map(u => {
+          if (u.id === studentId) {
+              return u.enrolledCourseIds.includes(courseId)
+                  ? u
+                  : { ...u, enrolledCourseIds: [...u.enrolledCourseIds, courseId] };
+          }
+          return u;
+      }));
+
+      if (currentUser && currentUser.id === studentId) {
+          setCurrentUser(prev => prev ? {
+              ...prev,
+              enrolledCourseIds: prev.enrolledCourseIds.includes(courseId)
+                  ? prev.enrolledCourseIds
+                  : [...prev.enrolledCourseIds, courseId]
+          } : prev);
+      }
+
+      try {
+          await dataService.registerStudentToClass(classId, studentId);
+      } catch (error) {
+          console.warn('Failed to register student to class on backend, kept local state only.', error);
+      }
+  };
+
   const handleDeleteCourse = (courseId: number) => {
       setCourses(courses.filter(c => c.id !== courseId));
       dataService.deleteCourse(courseId);
@@ -327,6 +390,11 @@ const App: React.FC = () => {
           ...u,
           enrolledCourseIds: u.enrolledCourseIds.filter(id => id !== courseId)
       })));
+  };
+
+  const handleAddWeeklyLog = async (newLog: WeeklyLog) => {
+      setWeeklyLogs(prev => [...prev, newLog]);
+      await dataService.saveWeeklyLog(newLog);
   };
 
   const handleDeleteUser = (userId: number) => {
@@ -405,10 +473,12 @@ const App: React.FC = () => {
               <StudentDashboard
                 user={currentUser}
                 allCourses={courses}
+                allClasses={classes}
                 allProgress={progress}
                 chatSessions={chatSessions}
                 allUsers={users}
                 onEnroll={handleEnroll}
+                onRegisterStudentToClass={handleRegisterStudentToClass}
                 onToggleLesson={handleToggleLesson}
                 onToggleBookmark={handleToggleBookmark}
                 onAskQuery={() => {}} // Deprecated
@@ -427,8 +497,10 @@ const App: React.FC = () => {
                 allUsers={users}
                 allProgress={progress}
                 chatSessions={chatSessions}
+                weeklyLogs={weeklyLogs}
                 onAddCourse={handleAddCourse}
                 onSendMessage={handleSendMessage}
+                onAddWeeklyLog={handleAddWeeklyLog}
               />
             )}
             {currentUser.role === Role.Admin && (
@@ -436,6 +508,7 @@ const App: React.FC = () => {
                 user={currentUser}
                 users={users}
                 courses={courses}
+                classes={classes}
                 progress={progress}
                 chatSessions={chatSessions}
                 onDeleteUser={handleDeleteUser}
@@ -443,6 +516,7 @@ const App: React.FC = () => {
                 onEditCourse={handleEditCourse}
                 onChangeUserRole={handleChangeUserRole}
                 onAddUser={handleRegister}
+                onAddClassSession={handleAddClassSession}
                 onSendMessage={handleSendMessage}
                 onUpdateUser={handleUpdateProfile} // Pass this down
               />

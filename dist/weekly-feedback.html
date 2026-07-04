@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Student Feedback — Smart LMS</title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f4f7fb;
+    color: #0f172a;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    width: min(100%, 760px);
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 28px 60px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+  }
+  .hero {
+    padding: 32px 32px 24px;
+    background: linear-gradient(135deg, #2563eb 0%, #6366f1 100%);
+    color: #ffffff;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.05;
+  }
+  .hero p {
+    margin: 16px 0 0;
+    max-width: 700px;
+    color: rgba(255,255,255,0.88);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .content {
+    padding: 32px;
+  }
+  .field {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .field label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #0f172a;
+    padding: 14px 16px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .field textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+  .field small {
+    display: block;
+    color: #64748b;
+    margin-top: 4px;
+  }
+  .grid-2 {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .button-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+  }
+  button {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 22px;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  button:hover {
+    transform: translateY(-1px);
+    background: #1d4ed8;
+  }
+  .note {
+    margin-top: 12px;
+    font-size: 0.92rem;
+    color: #475569;
+  }
+  .success {
+    display: none;
+    text-align: center;
+    padding: 40px;
+  }
+  .success.show {
+    display: block;
+  }
+  .success h2 {
+    margin: 0;
+    font-size: 1.8rem;
+  }
+  .success p {
+    margin: 12px 0 0;
+    color: #475569;
+  }
+  .error {
+    display: none;
+    margin-bottom: 18px;
+    padding: 14px 18px;
+    border-left: 4px solid #ef4444;
+    background: #fef2f2;
+    color: #991b1b;
+    border-radius: 12px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <section class="hero">
+      <h1>Student Weekly Feedback</h1>
+      <p>Please submit honest feedback for this week's course experience. No login is required.</p>
+    </section>
+
+    <div class="content">
+      <div class="error" id="formError">Please complete all required fields before submitting.</div>
+      <form id="weeklyFeedbackForm">
+        <div class="grid-2">
+          <div class="field">
+            <label for="studentName">Name (optional)</label>
+            <input id="studentName" name="studentName" placeholder="Your name or leave blank" />
+          </div>
+          <div class="field">
+            <label for="courseName">Course / Class</label>
+            <input id="courseName" name="courseName" placeholder="E.g. Full Stack Web Development" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="weekNumber">Week Number</label>
+            <input type="number" id="weekNumber" name="weekNumber" min="1" placeholder="1" required />
+          </div>
+          <div class="field">
+            <label for="hoursSpent">Hours Spent Learning</label>
+            <input type="number" id="hoursSpent" name="hoursSpent" min="0" placeholder="12" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="highlights">What worked well this week?</label>
+          <textarea id="highlights" name="highlights" placeholder="Key wins, strong lessons, or useful resources." required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="challenges">What challenges did you face?</label>
+          <textarea id="challenges" name="challenges" placeholder="Mention any blockers, unclear topics, or technical issues." required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="improvements">How can the instructor improve next week?</label>
+          <textarea id="improvements" name="improvements" placeholder="Suggestions for pacing, format, or clarity." required></textarea>
+        </div>
+
+        <div class="button-row">
+          <button type="submit">Send Feedback</button>
+        </div>
+        <p class="note">Your feedback is anonymous unless you choose to provide your name.</p>
+      </form>
+
+      <div class="success" id="successMessage">
+        <h2>Thank you!</h2>
+        <p>Your feedback has been recorded and will help improve the next class session.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('weeklyFeedbackForm');
+    const error = document.getElementById('formError');
+    const success = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      error.style.display = 'none';
+
+      const courseName = document.getElementById('courseName').value.trim();
+      const weekNumber = document.getElementById('weekNumber').value.trim();
+      const hoursSpent = document.getElementById('hoursSpent').value.trim();
+      const highlights = document.getElementById('highlights').value.trim();
+      const challenges = document.getElementById('challenges').value.trim();
+      const improvements = document.getElementById('improvements').value.trim();
+
+      if (!courseName || !weekNumber || !hoursSpent || !highlights || !challenges || !improvements) {
+        error.style.display = 'block';
+        return;
+      }
+
+      const payload = {
+        studentName: document.getElementById('studentName').value.trim(),
+        courseName,
+        weekNumber: Number(weekNumber),
+        hoursSpent: Number(hoursSpent),
+        highlights,
+        challenges,
+        improvements,
+        submittedAt: new Date().toISOString()
+      };
+
+      console.log('Feedback payload', payload);
+
+      // POST to backend if available
+      fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(res => {
+        if (!res.ok) throw new Error('Server error');
+        return res.json();
+      }).then(() => {
+        form.style.display = 'none';
+        success.classList.add('show');
+      }).catch(err => {
+        console.warn('Could not send to server, saving locally', err);
+        // Save to localStorage as fallback
+        const stored = JSON.parse(localStorage.getItem('nh_feedback_offline') || '[]');
+        stored.push(payload);
+        localStorage.setItem('nh_feedback_offline', JSON.stringify(stored));
+        form.style.display = 'none';
+        success.classList.add('show');
+      });
+    });
+  </script>
+</body>
+</html>

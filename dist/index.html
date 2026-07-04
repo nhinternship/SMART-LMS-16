@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Horizons LMS — AI-Enhanced Learning Management System</title>
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            // New Horizons brand palette, sampled from the real logo file.
+            // Mapped onto Tailwind's built-in indigo/purple/violet keys so
+            // every existing bg-indigo-*, text-purple-*, etc. utility class
+            // across the app re-themes automatically without touching
+            // every component file individually.
+            colors: {
+              indigo: {
+                50: '#EAF2FC', 100: '#D2E4F8', 200: '#A8CAF2', 300: '#7BAFD6',
+                400: '#4F8FC4', 500: '#1F6BAE', 600: '#004B98', 700: '#003B7A',
+                800: '#002E5D', 900: '#001F42', 950: '#00142C',
+              },
+              purple: {
+                50: '#FFF3E8', 100: '#FFE1C2', 200: '#FFC58A', 300: '#FFA452',
+                400: '#FF8726', 500: '#F57A0E', 600: '#EE6C00', 700: '#C55900',
+                800: '#9C4600', 900: '#7A3700', 950: '#4D2300',
+              },
+              violet: {
+                50: '#FFF3E8', 100: '#FFE1C2', 200: '#FFC58A', 300: '#FFA452',
+                400: '#FF8726', 500: '#F57A0E', 600: '#EE6C00', 700: '#C55900',
+                800: '#9C4600', 900: '#7A3700', 950: '#4D2300',
+              },
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-out',
+              'fade-in-up': 'fadeInUp 0.5s ease-out',
+              'scale-in': 'scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+              'slide-in-right': 'slideInRight 0.3s ease-out',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              scaleIn: {
+                '0%': { opacity: '0', transform: 'scale(0.9)' },
+                '100%': { opacity: '1', transform: 'scale(1)' },
+              },
+              slideInRight: {
+                '0%': { transform: 'translateX(100%)' },
+                '100%': { transform: 'translateX(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+<link rel="stylesheet" href="/index.css">
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.4.1",
+    "express": "https://aistudiocdn.com/express@^5.1.0",
+    "body-parser": "https://aistudiocdn.com/body-parser@^2.2.0",
+    "cors": "https://aistudiocdn.com/cors@^2.8.5",
+    "mongoose": "https://aistudiocdn.com/mongoose@^9.0.0",
+    "path": "https://aistudiocdn.com/path@^0.12.7",
+    "url": "https://aistudiocdn.com/url@^0.11.4",
+    "fs": "https://aistudiocdn.com/fs@^0.0.1-security"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/assets/index-DnC0Op8J.js"></script>
+</head>
+  <body class="bg-gray-100 dark:bg-gray-900">
+    <div id="root"></div>
+  </body>
+</html>

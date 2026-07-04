@@ -8,8 +8,15 @@ interface LoginScreenProps {
   onRegister: (newUser: Omit<User, 'id' | 'enrolledCourseIds'>) => { success: boolean, message: string };
 }
 
+const ROLE_TABS: { role: Role; label: string; hint: string }[] = [
+  { role: Role.Student, label: 'Student', hint: 'View your courses, lessons, and progress' },
+  { role: Role.Instructor, label: 'Instructor', hint: 'Manage classes, weekly logs, and course content' },
+  { role: Role.Admin, label: 'Admin / Director', hint: 'Performance dashboard and platform oversight' },
+];
+
 const LoginScreen: React.FC<LoginScreenProps> = ({ users, onLogin, onRegister }) => {
   const [isRegistering, setIsRegistering] = useState(false);
+  const [activeTab, setActiveTab] = useState<Role>(Role.Student);
 
   // Login state
   const [username, setUsername] = useState('');
@@ -25,7 +32,9 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ users, onLogin, onRegister })
   const [newUsernameError, setNewUsernameError] = useState('');
   const [newPasswordError, setNewPasswordError] = useState('');
 
-  // Default role is Student for public registration
+  // Public self-registration is always a Student account — Instructor/Admin
+  // accounts are provisioned directly (see the role tabs above, which are
+  // for signing IN to an existing account of that role, not creating one).
   const role = Role.Student;
 
   const [formError, setFormError] = useState('');
@@ -89,11 +98,21 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ users, onLogin, onRegister })
 
     setFormError('');
     const user = users.find(u => u.username.toLowerCase() === username.toLowerCase());
-    if (user && user.password === password) {
-      onLogin(user);
-    } else {
+
+    if (!user || user.password !== password) {
       setFormError('Invalid username or password.');
+      return;
     }
+
+    // Role-tab mismatch: the credentials are correct, but this account
+    // isn't the role the person selected above. Rather than silently
+    // logging them into a dashboard they didn't expect, tell them.
+    if (user.role !== activeTab) {
+      setFormError(`This account is registered as ${user.role === Role.Admin ? 'an' : 'a'} ${user.role}. Switch to the "${ROLE_TABS.find(t => t.role === user.role)?.label}" tab above to sign in.`);
+      return;
+    }
+
+    onLogin(user);
   };
 
   const handleRegister = (e: React.FormEvent) => {
@@ -135,42 +154,79 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ users, onLogin, onRegister })
     setNewPasswordError('');
   };
 
+  const handleTabChange = (tabRole: Role) => {
+    setActiveTab(tabRole);
+    setFormError('');
+    if (tabRole !== Role.Student && isRegistering) {
+      setIsRegistering(false);
+    }
+  };
+
   return (
     <div className="min-h-screen flex bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
       
       {/* LEFT COLUMN - BRANDING (Hidden on Mobile) */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-indigo-600 to-purple-700 items-center justify-center relative overflow-hidden text-white">
-        {/* Decorative Background Elements */}
-        <div className="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-indigo-700 to-indigo-900 items-center justify-center relative overflow-hidden text-white">
+        {/* Signature angled-facet accent, echoing the New Horizons wing motif */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-90"
+          style={{
+            background: 'linear-gradient(115deg, transparent 55%, rgba(238,108,0,0.28) 55%, rgba(238,108,0,0.28) 62%, transparent 62%)',
+          }}
+        />
         <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-white/10 blur-3xl"></div>
         <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-white/10 blur-3xl"></div>
         
         <div className="relative z-10 text-center px-12">
-          <img src={APP_LOGO_AVATAR} alt="Smart LMS Logo" className="h-48 w-48 mx-auto mb-8 object-contain drop-shadow-2xl" />
-          <h1 className="text-5xl font-extrabold tracking-tight mb-6">Smart LMS</h1>
+          <div className="bg-white rounded-2xl p-6 mb-8 mx-auto inline-block shadow-2xl">
+            <img src={APP_LOGO_AVATAR} alt="New Horizons" className="h-16 object-contain" />
+          </div>
+          <h1 className="text-4xl font-extrabold tracking-tight mb-6">New Horizons LMS</h1>
           <p className="text-xl text-indigo-100 font-medium leading-relaxed max-w-md mx-auto">
-            Experience education evolved. <br/>
-            AI-Enhanced personalized learning tailored just for you.
+            AI-enhanced learning, weekly progress tracking, and course delivery — for students, instructors, and directors alike.
           </p>
         </div>
       </div>
 
       {/* RIGHT COLUMN - FORMS */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 overflow-y-auto">
-        <div className="w-full max-w-md space-y-8 p-8">
+        <div className="w-full max-w-md space-y-6 p-8">
           
           {/* Mobile Logo & Header */}
           <div className="text-center lg:text-left">
             <div className="lg:hidden flex justify-center mb-6">
-               <img src={APP_LOGO_AVATAR} alt="Smart LMS" className="h-24 w-24 object-contain drop-shadow-md" />
+               <img src={APP_LOGO_AVATAR} alt="New Horizons" className="h-14 object-contain" />
             </div>
             <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
               {isRegistering ? 'Create an Account' : 'Welcome Back'}
             </h2>
             <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 font-medium">
-              {isRegistering ? 'Join our AI-Enhanced Learning Platform' : 'Sign in to continue your progress'}
+              {isRegistering ? 'Join as a student — instructor and admin accounts are provisioned by New Horizons.' : 'Choose your role, then sign in to continue.'}
             </p>
           </div>
+
+          {/* Role Tabs */}
+          <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Sign in as">
+            {ROLE_TABS.map((tab) => (
+              <button
+                key={tab.role}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab.role}
+                onClick={() => handleTabChange(tab.role)}
+                className={`rounded-lg px-2 py-2.5 text-xs sm:text-sm font-bold transition-all border-2 ${
+                  activeTab === tab.role
+                    ? 'bg-indigo-600 border-indigo-600 text-white shadow-md'
+                    : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-indigo-300'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <p className="text-xs text-gray-500 dark:text-gray-400 -mt-3">
+            {ROLE_TABS.find(t => t.role === activeTab)?.hint}
+          </p>
 
           {isRegistering ? (
             <form onSubmit={handleRegister} className="space-y-6">
@@ -222,7 +278,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ users, onLogin, onRegister })
               <button 
                   type="submit" 
                   disabled={!!(newNameError || newUsernameError || newPasswordError)}
-                  className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                  className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-sm font-bold text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
               >
                   Create Account
               </button>
@@ -265,19 +321,26 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ users, onLogin, onRegister })
                   disabled={!!(usernameError || passwordError)}
                   className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
               >
-                  Sign In
+                  Sign In as {ROLE_TABS.find(t => t.role === activeTab)?.label}
               </button>
             </form>
           )}
           
-          <div className="text-sm text-center lg:text-left mt-6">
-              <span className="text-gray-600 dark:text-gray-400">
-                  {isRegistering ? 'Already have an account?' : "Don't have an account?"}
-              </span>{' '}
-              <button onClick={toggleMode} className="font-bold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors ml-1">
-                  {isRegistering ? 'Sign In' : "Register Now"}
-              </button>
-          </div>
+          {activeTab === Role.Student && (
+            <div className="text-sm text-center lg:text-left">
+                <span className="text-gray-600 dark:text-gray-400">
+                    {isRegistering ? 'Already have an account?' : "Don't have an account?"}
+                </span>{' '}
+                <button onClick={toggleMode} className="font-bold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors ml-1">
+                    {isRegistering ? 'Sign In' : "Register Now"}
+                </button>
+            </div>
+          )}
+          {activeTab !== Role.Student && !isRegistering && (
+            <p className="text-xs text-center lg:text-left text-gray-500 dark:text-gray-400">
+              {ROLE_TABS.find(t => t.role === activeTab)?.label} accounts are provisioned by New Horizons — contact your admin if you need access.
+            </p>
+          )}
         </div>
       </div>
     </div>

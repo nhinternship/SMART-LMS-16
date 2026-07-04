@@ -2,7 +2,16 @@
 import { GoogleGenAI, Type, Modality } from '@google/genai';
 import { Course, Progress, CourseRecommendation, User, Lesson, QuizQuestion, QuizFeedback, LearningInsight, UserPreferences, Role } from '../types';
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY as string });
+const apiKey = (import.meta.env.VITE_API_KEY as string | undefined) || (import.meta.env.API_KEY as string | undefined) || '';
+const ai = apiKey
+  ? new GoogleGenAI({ apiKey })
+  : ({
+      models: {
+        generateContent: async () => {
+          throw new Error('API key is not configured');
+        },
+      },
+    } as unknown as GoogleGenAI);
 
 /**
  * Generates course recommendations for a user based on their progress.

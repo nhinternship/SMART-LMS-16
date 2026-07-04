@@ -1,6 +1,6 @@
 
 import React, { useState, useMemo } from 'react';
-import { User, Course, Progress, CourseRecommendation, LearningInsight, ChatSession, Role, UserPreferences } from '../types';
+import { User, Course, Progress, CourseRecommendation, LearningInsight, ChatSession, Role, UserPreferences, ClassSession } from '../types';
 import { getCourseRecommendations, generateLearningInsights } from '../services/geminiService';
 import CourseCard from './CourseCard';
 import { SparklesIcon, SearchIcon, BookOpenIcon, ChatBubbleLeftRightIcon, CheckCircleIcon, ChartBarIcon, XCircleIcon, TrophyIcon } from './icons';
@@ -11,10 +11,12 @@ import { TRADITIONAL_USER_AVATAR } from '../constants';
 interface StudentDashboardProps {
   user: User;
   allCourses: Course[];
+  allClasses: ClassSession[];
   allProgress: Progress[];
   chatSessions: ChatSession[];
   allUsers: User[];
   onEnroll: (userId: number, courseId: number) => void;
+  onRegisterStudentToClass: (classId: number, studentId: number) => Promise<void>;
   onToggleLesson: (userId: number, courseId: number, lessonId: number) => void;
   onToggleBookmark: (userId: number, courseId: number, lessonId: number) => void;
   onAskQuery: (studentId: number, courseId: number, lessonId: number, question: string, attachment?: string) => void;
@@ -27,8 +29,8 @@ interface StudentDashboardProps {
 }
 
 const StudentDashboard: React.FC<StudentDashboardProps> = ({ 
-    user, allCourses, allProgress, chatSessions, allUsers, 
-    onEnroll, onToggleLesson, onToggleBookmark, onAskQuery, onUpdateQuizScore, onUpdateTimeSpent, onAddReview, onSendMessage,
+    user, allCourses, allClasses, allProgress, chatSessions, allUsers, 
+    onEnroll, onRegisterStudentToClass, onToggleLesson, onToggleBookmark, onAskQuery, onUpdateQuizScore, onUpdateTimeSpent, onAddReview, onSendMessage,
     onUpdatePreferences, onNotifyInstructor
 }) => {
   const [recommendations, setRecommendations] = useState<CourseRecommendation[]>([]);
@@ -37,8 +39,10 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({
 
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
-  const [activeTab, setActiveTab] = useState<'courses' | 'chats' | 'insights' | 'leaderboard'>('courses');
+  const [activeTab, setActiveTab] = useState<'courses' | 'chats' | 'insights' | 'leaderboard' | 'classes'>('courses');
   const [activeChatCourseId, setActiveChatCourseId] = useState<number | null>(null);
+  const [classActionError, setClassActionError] = useState<string | null>(null);
+  const [registeringClassId, setRegisteringClassId] = useState<number | null>(null);
 
   const [insights, setInsights] = useState<LearningInsight | null>(null);
   const [loadingInsights, setLoadingInsights] = useState(false);
@@ -134,6 +138,18 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({
   const handlePrintReport = () => {
       window.print();
   }
+
+  const handleRegisterForClass = async (classId: number) => {
+      setClassActionError(null);
+      setRegisteringClassId(classId);
+      try {
+          await onRegisterStudentToClass(classId, user.id);
+      } catch (error) {
+          setClassActionError('Failed to register for class. Please try again.');
+      } finally {
+          setRegisteringClassId(null);
+      }
+  };
   
   if (selectedCourse) {
     return <CourseDetail 
@@ -290,6 +306,92 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({
       </div>
     </div>
   );
+
+  const renderClassSessionsTab = () => {
+      const availableClasses = allClasses.filter(cls => !cls.registeredStudentIds.includes(user.id));
+      const registeredClasses = allClasses.filter(cls => cls.registeredStudentIds.includes(user.id));
+
+      return (
+          <div className="space-y-8 animate-fade-in">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
+                      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Your Registered Classes</h3>
+                      {registeredClasses.length > 0 ? (
+                          <div className="space-y-4">
+                              {registeredClasses.map(cls => {
+                                  const course = allCourses.find(c => c.id === cls.courseId);
+                                  return (
+                                      <div key={cls.id} className="p-4 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700">
+                                          <div className="flex flex-col sm:flex-row sm:justify-between gap-3">
+                                              <div>
+                                                  <h4 className="text-lg font-semibold text-gray-900 dark:text-white">{cls.className}</h4>
+                                                  <p className="text-sm text-gray-600 dark:text-gray-300">{course?.title || cls.courseName}</p>
+                                              </div>
+                                              <span className="text-xs uppercase font-semibold tracking-wide text-indigo-700 dark:text-indigo-300">{cls.weekType} • {cls.timeOfDay}</span>
+                                          </div>
+                                          <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-gray-600 dark:text-gray-300">
+                                              <div><strong>Start:</strong> {new Date(cls.startDate).toLocaleDateString()}</div>
+                                              <div><strong>Center:</strong> {cls.center}</div>
+                                              <div><strong>Room:</strong> {cls.classRoom}</div>
+                                          </div>
+                                      </div>
+                                  );
+                              })}
+                          </div>
+                      ) : (
+                          <p className="text-gray-600 dark:text-gray-400">You are not registered for any class sessions yet.</p>
+                      )}
+                  </div>
+
+                  <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
+                      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Available Class Sessions</h3>
+                      {availableClasses.length > 0 ? (
+                          <div className="space-y-4">
+                              {availableClasses.map(cls => {
+                                  const course = allCourses.find(c => c.id === cls.courseId);
+                                  const instructor = allUsers.find(u => u.id === cls.instructorId);
+                                  const isCourseEnrolled = user.enrolledCourseIds.includes(cls.courseId);
+                                  const buttonLabel = isCourseEnrolled ? 'Register for Class' : 'Enroll & Register';
+                                  const isRegistering = registeringClassId === cls.id;
+                                  return (
+                                      <div key={cls.id} className="p-4 rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+                                          <div className="flex flex-col sm:flex-row sm:justify-between gap-3">
+                                              <div>
+                                                  <h4 className="text-lg font-semibold text-gray-900 dark:text-white">{cls.className}</h4>
+                                                  <p className="text-sm text-gray-600 dark:text-gray-300">{course?.title || cls.courseName}</p>
+                                                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Instructor: {instructor?.name || cls.instructorName}</p>
+                                              </div>
+                                              <button
+                                                  onClick={() => handleRegisterForClass(cls.id)}
+                                                  disabled={isRegistering}
+                                                  className="self-start px-4 py-2 bg-indigo-600 text-white rounded-xl text-sm font-semibold hover:bg-indigo-700 disabled:opacity-60 transition-colors"
+                                              >
+                                                  {isRegistering ? 'Registering...' : buttonLabel}
+                                              </button>
+                                          </div>
+                                          <div className="mt-3 grid grid-cols-2 gap-3 text-sm text-gray-600 dark:text-gray-300">
+                                              <div><strong>Start:</strong> {new Date(cls.startDate).toLocaleDateString()}</div>
+                                              <div><strong>Center:</strong> {cls.center}</div>
+                                              <div><strong>Room:</strong> {cls.classRoom}</div>
+                                              <div><strong>Seats:</strong> {cls.registeredStudentIds.length} registered</div>
+                                          </div>
+                                      </div>
+                                  );
+                              })}
+                          </div>
+                      ) : (
+                          <p className="text-gray-600 dark:text-gray-400">No class sessions are currently available.</p>
+                      )}
+                  </div>
+              </div>
+              {classActionError && (
+                  <div className="px-4 py-3 rounded-2xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300">
+                      {classActionError}
+                  </div>
+              )}
+          </div>
+      );
+  };
 
   const renderInsightsTab = () => (
       <div className="space-y-8 animate-fade-in">
@@ -557,6 +659,7 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({
             </div>
             <nav className="space-y-2">
                 <SidebarItem id="courses" label="My Courses" icon={BookOpenIcon} />
+                <SidebarItem id="classes" label="Classes" icon={BookOpenIcon} />
                 <SidebarItem id="insights" label="Official Report" icon={ChartBarIcon} />
                 <SidebarItem id="leaderboard" label="Leaderboard" icon={TrophyIcon} />
                 <SidebarItem id="chats" label="Instructor Chat" icon={ChatBubbleLeftRightIcon} />
@@ -591,6 +694,7 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({
          </div>
 
           {activeTab === 'courses' && renderCoursesTab()}
+          {activeTab === 'classes' && renderClassSessionsTab()}
           {activeTab === 'insights' && renderInsightsTab()}
           {activeTab === 'chats' && renderChatsTab()}
           {activeTab === 'leaderboard' && renderLeaderboardTab()}

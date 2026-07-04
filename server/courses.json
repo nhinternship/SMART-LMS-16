@@ -1,0 +1,1476 @@
+[
+  {
+    "id": 1,
+    "title": "Agile Development Methodology",
+    "description": "Focuses on iterative software development using Scrum and Kanban.\nTeaches adaptability, sprint planning, and cross-functional teamwork.\nStudents learn Agile documentation, velocity tracking, and retrospectives.\nTony drives innovation; Natasha ensures discipline and precision.\nPrepares learners for real-world Agile project environments.",
+    "instructorIds": [
+      1,
+      2
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Agile%20Development%20Methodology&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 1,
+        "title": "Introduction to Agile Development Methodology",
+        "type": "text",
+        "content": "Focuses on iterative software development using Scrum and Kanban.\nTeaches adaptability, sprint planning, and cross-functional teamwork.\nStudents learn Agile documentation, velocity tracking, and retrospectives.\nTony drives innovation; Natasha ensures discipline and precision.\nPrepares learners for real-world Agile project environments."
+      },
+      {
+        "id": 2,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 3,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 4,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 2,
+    "title": "Agile Development Methodology Laboratory (Design Thinking)",
+    "description": "Hands-on implementation of Agile through design thinking phases.\nCovers empathizing, ideation, prototyping, and testing user solutions.\nPeter promotes creativity, Pepper ensures business alignment.\nTeams develop functional prototypes within sprint cycles.\nStrengthens innovation and teamwork through iterative improvement.",
+    "instructorIds": [
+      3,
+      4
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Agile%20Development%20Methodology%20Laboratory%20(Design%20Thinking)&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 11,
+        "title": "Introduction to Agile Development Methodology Laboratory (Design Thinking)",
+        "type": "text",
+        "content": "Hands-on implementation of Agile through design thinking phases.\nCovers empathizing, ideation, prototyping, and testing user solutions.\nPeter promotes creativity, Pepper ensures business alignment.\nTeams develop functional prototypes within sprint cycles.\nStrengthens innovation and teamwork through iterative improvement."
+      },
+      {
+        "id": 12,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 13,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 14,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 3,
+    "title": "AI Engineering Fundamentals with Azure",
+    "description": "Introduces AI workflow automation using Microsoft Azure tools.\nCovers data preprocessing, model training, and cloud deployment.\nVision explains intelligence logic; Shuri handles implementation.\nFocuses on scalable, ethical AI design in real-world applications.\nPrepares students to build enterprise-ready AI solutions.",
+    "instructorIds": [
+      5,
+      6
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=AI%20Engineering%20Fundamentals%20with%20Azure&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 21,
+        "title": "Introduction to AI Engineering Fundamentals with Azure",
+        "type": "text",
+        "content": "Introduces AI workflow automation using Microsoft Azure tools.\nCovers data preprocessing, model training, and cloud deployment.\nVision explains intelligence logic; Shuri handles implementation.\nFocuses on scalable, ethical AI design in real-world applications.\nPrepares students to build enterprise-ready AI solutions."
+      },
+      {
+        "id": 22,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 23,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 24,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 4,
+    "title": "Artificial Intelligence and Machine Learning",
+    "description": "Explores algorithms enabling computers to learn and reason.\nCovers supervised, unsupervised, and reinforcement learning models.\nBruce explains logic; Wanda visualizes the unseen data magic.\nStudents build and analyze predictive models using Python.\nBuilds foundation for modern intelligent systems and analytics.",
+    "instructorIds": [
+      7,
+      8
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Artificial%20Intelligence%20and%20Machine%20Learning&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 31,
+        "title": "Introduction to Artificial Intelligence and Machine Learning",
+        "type": "text",
+        "content": "Explores algorithms enabling computers to learn and reason.\nCovers supervised, unsupervised, and reinforcement learning models.\nBruce explains logic; Wanda visualizes the unseen data magic.\nStudents build and analyze predictive models using Python.\nBuilds foundation for modern intelligent systems and analytics."
+      },
+      {
+        "id": 32,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 33,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 34,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 5,
+    "title": "Artificial Intelligence and Machine Learning Laboratory",
+    "description": "Applies machine learning models in real-time coding environments.\nCovers data cleaning, visualization, and model evaluation techniques.\nDr. Strange mentors conceptual depth; Rocket ensures code accuracy.\nEncourages experimentation using Scikit-learn and TensorFlow.\nDevelops AI prototyping and optimization confidence.",
+    "instructorIds": [
+      9,
+      10
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Artificial%20Intelligence%20and%20Machine%20Learning%20Laboratory&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 41,
+        "title": "Introduction to Artificial Intelligence and Machine Learning Laboratory",
+        "type": "text",
+        "content": "Applies machine learning models in real-time coding environments.\nCovers data cleaning, visualization, and model evaluation techniques.\nDr. Strange mentors conceptual depth; Rocket ensures code accuracy.\nEncourages experimentation using Scikit-learn and TensorFlow.\nDevelops AI prototyping and optimization confidence."
+      },
+      {
+        "id": 42,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 43,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 44,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6,
+    "title": "Basics of Engineering",
+    "description": "Introduces multi-disciplinary engineering fundamentals.\nCovers mechanics, materials, and design principles.\nSteve teaches ethics; Bucky enforces analytical precision.\nPrepares students for advanced engineering problem-solving.\nBuilds teamwork, accuracy, and logical reasoning foundation.",
+    "instructorIds": [
+      11,
+      12
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Basics%20of%20Engineering&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 51,
+        "title": "Introduction to Basics of Engineering",
+        "type": "text",
+        "content": "Introduces multi-disciplinary engineering fundamentals.\nCovers mechanics, materials, and design principles.\nSteve teaches ethics; Bucky enforces analytical precision.\nPrepares students for advanced engineering problem-solving.\nBuilds teamwork, accuracy, and logical reasoning foundation."
+      },
+      {
+        "id": 52,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 53,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 54,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 7,
+    "title": "Basics of Engineering Laboratory",
+    "description": "Applies theoretical engineering knowledge through experiments.\nCovers mechanical, civil, and electrical practice sessions.\nSam encourages teamwork; Clint ensures measurement precision.\nEnhances understanding of instruments and data interpretation.\nBuilds practical skill for real-world applications.",
+    "instructorIds": [
+      13,
+      14
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Basics%20of%20Engineering%20Laboratory&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 61,
+        "title": "Introduction to Basics of Engineering Laboratory",
+        "type": "text",
+        "content": "Applies theoretical engineering knowledge through experiments.\nCovers mechanical, civil, and electrical practice sessions.\nSam encourages teamwork; Clint ensures measurement precision.\nEnhances understanding of instruments and data interpretation.\nBuilds practical skill for real-world applications."
+      },
+      {
+        "id": 62,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 63,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 64,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 8,
+    "title": "Basic Japanese",
+    "description": "Teaches basic Japanese grammar, vocabulary, and writing systems.\nFocuses on Hiragana, Katakana, and simple Kanji usage.\nHawkeye sharpens pronunciation; Okoye emphasizes discipline.\nEncourages conversational confidence through dialogues.\nPromotes cultural appreciation and global communication.",
+    "instructorIds": [
+      14,
+      15
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Basic%20Japanese&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 71,
+        "title": "Introduction to Basic Japanese",
+        "type": "text",
+        "content": "Teaches basic Japanese grammar, vocabulary, and writing systems.\nFocuses on Hiragana, Katakana, and simple Kanji usage.\nHawkeye sharpens pronunciation; Okoye emphasizes discipline.\nEncourages conversational confidence through dialogues.\nPromotes cultural appreciation and global communication."
+      },
+      {
+        "id": 72,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 73,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 74,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 9,
+    "title": "Business Communication",
+    "description": "Builds effective professional communication and leadership tone.\nCovers business writing, presentation, and email etiquette.\nNick emphasizes assertiveness; Hill focuses on clarity.\nStudents practice public speaking and group discussions.\nEnhances confidence for corporate interactions.",
+    "instructorIds": [
+      16,
+      17
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Business%20Communication&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 81,
+        "title": "Introduction to Business Communication",
+        "type": "text",
+        "content": "Builds effective professional communication and leadership tone.\nCovers business writing, presentation, and email etiquette.\nNick emphasizes assertiveness; Hill focuses on clarity.\nStudents practice public speaking and group discussions.\nEnhances confidence for corporate interactions."
+      },
+      {
+        "id": 82,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 83,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 84,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 10,
+    "title": "Career Skill Development I",
+    "description": "Introduces professional behavior and workplace readiness.\nFocuses on resume writing, goal setting, and interviews.\nScott promotes adaptability; Hope trains logical confidence.\nEncourages self-assessment and teamwork practice.\nDevelops core employability and personal growth skills.",
+    "instructorIds": [
+      18,
+      19
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Career%20Skill%20Development%20I&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 91,
+        "title": "Introduction to Career Skill Development I",
+        "type": "text",
+        "content": "Introduces professional behavior and workplace readiness.\nFocuses on resume writing, goal setting, and interviews.\nScott promotes adaptability; Hope trains logical confidence.\nEncourages self-assessment and teamwork practice.\nDevelops core employability and personal growth skills."
+      },
+      {
+        "id": 92,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 93,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 94,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 11,
+    "title": "Career Skill Development II",
+    "description": "Strengthens interpersonal and decision-making skills.\nCovers workplace communication and corporate ethics.\nCarol promotes leadership; Rhodes enforces strategy.\nFocuses on team dynamics and emotional intelligence.\nPrepares students for professional collaboration.",
+    "instructorIds": [
+      20,
+      21
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Career%20Skill%20Development%20II&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 101,
+        "title": "Introduction to Career Skill Development II",
+        "type": "text",
+        "content": "Strengthens interpersonal and decision-making skills.\nCovers workplace communication and corporate ethics.\nCarol promotes leadership; Rhodes enforces strategy.\nFocuses on team dynamics and emotional intelligence.\nPrepares students for professional collaboration."
+      },
+      {
+        "id": 102,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 103,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 104,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 12,
+    "title": "Career Skill Development III",
+    "description": "Enhances advanced communication and analytical reasoning.\nCovers leadership presentation and mock-interview techniques.\nKate focuses on clarity; Wong ensures mindfulness.\nSimulates real-world work scenarios and roleplays.\nPolishes personality for professional excellence.",
+    "instructorIds": [
+      22,
+      23
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Career%20Skill%20Development%20III&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 111,
+        "title": "Introduction to Career Skill Development III",
+        "type": "text",
+        "content": "Enhances advanced communication and analytical reasoning.\nCovers leadership presentation and mock-interview techniques.\nKate focuses on clarity; Wong ensures mindfulness.\nSimulates real-world work scenarios and roleplays.\nPolishes personality for professional excellence."
+      },
+      {
+        "id": 112,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 113,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 114,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 13,
+    "title": "Computer Architecture and Organization",
+    "description": "Explains how computers process, store, and execute data.\nCovers CPU design, memory hierarchy, and instruction cycles.\nT’Challa teaches structure; Erik challenges optimization.\nFocuses on assembly-level understanding of hardware.\nForms the base for embedded and system programming.",
+    "instructorIds": [
+      24,
+      25
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Computer%20Architecture%20and%20Organization&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 121,
+        "title": "Introduction to Computer Architecture and Organization",
+        "type": "text",
+        "content": "Explains how computers process, store, and execute data.\nCovers CPU design, memory hierarchy, and instruction cycles.\nT’Challa teaches structure; Erik challenges optimization.\nFocuses on assembly-level understanding of hardware.\nForms the base for embedded and system programming."
+      },
+      {
+        "id": 122,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 123,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 124,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 14,
+    "title": "C Programming",
+    "description": "Teaches structured programming using C language fundamentals.\nCovers syntax, functions, arrays, and pointers.\nHappy ensures discipline; Ned simplifies debugging.\nFocuses on logic building and algorithmic efficiency.\nFoundation for advanced software development.",
+    "instructorIds": [
+      26,
+      27
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=C%20Programming&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 131,
+        "title": "Introduction to C Programming",
+        "type": "text",
+        "content": "Teaches structured programming using C language fundamentals.\nCovers syntax, functions, arrays, and pointers.\nHappy ensures discipline; Ned simplifies debugging.\nFocuses on logic building and algorithmic efficiency.\nFoundation for advanced software development."
+      },
+      {
+        "id": 132,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 133,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 134,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 15,
+    "title": "Data Science",
+    "description": "Introduces data processing, analysis, and visualization concepts.\nCovers statistics, Python tools, and data cleaning.\nGamora ensures precision; Nebula ensures automation.\nStudents explore patterns and insights through datasets.\nPrepares learners for analytical and AI roles.",
+    "instructorIds": [
+      28,
+      29
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Data%20Science&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 141,
+        "title": "Introduction to Data Science",
+        "type": "text",
+        "content": "Introduces data processing, analysis, and visualization concepts.\nCovers statistics, Python tools, and data cleaning.\nGamora ensures precision; Nebula ensures automation.\nStudents explore patterns and insights through datasets.\nPrepares learners for analytical and AI roles."
+      },
+      {
+        "id": 142,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 143,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 144,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 16,
+    "title": "Data Science Laboratory",
+    "description": "Hands-on experience in data analytics and visualization.\nCovers Pandas, Matplotlib, and NumPy practice sessions.\nGroot guides fundamentals; Mantis ensures interpretation clarity.\nStudents analyze real-world datasets.\nBuilds applied skills for AI and analytics.",
+    "instructorIds": [
+      30,
+      31
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Data%20Science%20Laboratory&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 151,
+        "title": "Introduction to Data Science Laboratory",
+        "type": "text",
+        "content": "Hands-on experience in data analytics and visualization.\nCovers Pandas, Matplotlib, and NumPy practice sessions.\nGroot guides fundamentals; Mantis ensures interpretation clarity.\nStudents analyze real-world datasets.\nBuilds applied skills for AI and analytics."
+      },
+      {
+        "id": 152,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 153,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 154,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 17,
+    "title": "Data Structures",
+    "description": "Focuses on organizing data efficiently using algorithms.\nCovers stacks, queues, trees, and linked lists.\nLoki introduces logic; Sylvie tests manipulation.\nImproves memory usage and execution efficiency.\nFoundation for software and system logic design.",
+    "instructorIds": [
+      32,
+      33
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Data%20Structures&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 161,
+        "title": "Introduction to Data Structures",
+        "type": "text",
+        "content": "Focuses on organizing data efficiently using algorithms.\nCovers stacks, queues, trees, and linked lists.\nLoki introduces logic; Sylvie tests manipulation.\nImproves memory usage and execution efficiency.\nFoundation for software and system logic design."
+      },
+      {
+        "id": 162,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 163,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 164,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 18,
+    "title": "Database Management Systems",
+    "description": "Covers database creation, normalization, and SQL queries.\nTeaches relational models and data integrity principles.\nReed ensures precision; Sue simplifies design flow.\nStudents learn CRUD operations and transaction control.\nCore for backend and application development.",
+    "instructorIds": [
+      34,
+      35
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Database%20Management%20Systems&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 171,
+        "title": "Introduction to Database Management Systems",
+        "type": "text",
+        "content": "Covers database creation, normalization, and SQL queries.\nTeaches relational models and data integrity principles.\nReed ensures precision; Sue simplifies design flow.\nStudents learn CRUD operations and transaction control.\nCore for backend and application development."
+      },
+      {
+        "id": 172,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 173,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 174,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 19,
+    "title": "Design and Analysis of Algorithms",
+    "description": "Focuses on algorithm efficiency and time complexity.\nCovers recursion, sorting, and greedy strategies.\nThor promotes strength in logic; Valkyrie ensures balance.\nStudents analyze space-time tradeoffs.\nFoundation for competitive coding and optimization.",
+    "instructorIds": [
+      36,
+      37
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Design%20and%20Analysis%20of%20Algorithms&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 181,
+        "title": "Introduction to Design and Analysis of Algorithms",
+        "type": "text",
+        "content": "Focuses on algorithm efficiency and time complexity.\nCovers recursion, sorting, and greedy strategies.\nThor promotes strength in logic; Valkyrie ensures balance.\nStudents analyze space-time tradeoffs.\nFoundation for competitive coding and optimization."
+      },
+      {
+        "id": 182,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 183,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 184,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 20,
+    "title": "Design and Analysis of Algorithms Laboratory",
+    "description": "Applies algorithmic design concepts via coding sessions.\nCovers sorting, searching, and graph-based programs.\nHeimdall ensures precision; Korg simplifies logic.\nFocuses on runtime and correctness testing.\nDevelops efficient coding implementation habits.",
+    "instructorIds": [
+      38,
+      39
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Design%20and%20Analysis%20of%20Algorithms%20Laboratory&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 191,
+        "title": "Introduction to Design and Analysis of Algorithms Laboratory",
+        "type": "text",
+        "content": "Applies algorithmic design concepts via coding sessions.\nCovers sorting, searching, and graph-based programs.\nHeimdall ensures precision; Korg simplifies logic.\nFocuses on runtime and correctness testing.\nDevelops efficient coding implementation habits."
+      },
+      {
+        "id": 192,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 193,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 194,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 21,
+    "title": "Digital Principles and System Design",
+    "description": "Covers fundamentals of digital logic and circuit design.\nIncludes Boolean algebra, flip-flops, and counters.\nYondu ensures discipline; Star-Lord adds creativity.\nStudents design digital systems using logic gates.\nPrepares for microprocessor and hardware courses.",
+    "instructorIds": [
+      40
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Digital%20Principles%20and%20System%20Design&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 201,
+        "title": "Introduction to Digital Principles and System Design",
+        "type": "text",
+        "content": "Covers fundamentals of digital logic and circuit design.\nIncludes Boolean algebra, flip-flops, and counters.\nYondu ensures discipline; Star-Lord adds creativity.\nStudents design digital systems using logic gates.\nPrepares for microprocessor and hardware courses."
+      },
+      {
+        "id": 202,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 203,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 204,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 22,
+    "title": "Engineering Chemistry",
+    "description": "Explores molecular structure and chemical bonding principles.\nCovers polymers, corrosion, and electrochemistry.\nJane explains theory; Hank relates real applications.\nPromotes eco-friendly material science understanding.\nFoundation for environmental and industrial chemistry.",
+    "instructorIds": [
+      42,
+      43
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Engineering%20Chemistry&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 211,
+        "title": "Introduction to Engineering Chemistry",
+        "type": "text",
+        "content": "Explores molecular structure and chemical bonding principles.\nCovers polymers, corrosion, and electrochemistry.\nJane explains theory; Hank relates real applications.\nPromotes eco-friendly material science understanding.\nFoundation for environmental and industrial chemistry."
+      },
+      {
+        "id": 212,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 213,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 214,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 23,
+    "title": "Engineering Chemistry Laboratory",
+    "description": "Focuses on performing experiments and recording reactions.\nCovers titration, calorimetry, and water analysis.\nCassie adds enthusiasm; Kamala ensures accuracy.\nStudents learn safety and analytical precision.\nBuilds observation and reporting skills.",
+    "instructorIds": [
+      44,
+      45
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Engineering%20Chemistry%20Laboratory&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 221,
+        "title": "Introduction to Engineering Chemistry Laboratory",
+        "type": "text",
+        "content": "Focuses on performing experiments and recording reactions.\nCovers titration, calorimetry, and water analysis.\nCassie adds enthusiasm; Kamala ensures accuracy.\nStudents learn safety and analytical precision.\nBuilds observation and reporting skills."
+      },
+      {
+        "id": 222,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 223,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 224,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 24,
+    "title": "Engineering Mathematics I",
+    "description": "Covers calculus, differential equations, and matrix algebra.\nCharles promotes logic; Magneto challenges problem-solving.\nFocuses on engineering problem applications.\nDevelops analytical and numerical reasoning skills.\nFoundation for all technical computations.",
+    "instructorIds": [
+      46,
+      47
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Engineering%20Mathematics%20I&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 231,
+        "title": "Introduction to Engineering Mathematics I",
+        "type": "text",
+        "content": "Covers calculus, differential equations, and matrix algebra.\nCharles promotes logic; Magneto challenges problem-solving.\nFocuses on engineering problem applications.\nDevelops analytical and numerical reasoning skills.\nFoundation for all technical computations."
+      },
+      {
+        "id": 232,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 233,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 234,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 25,
+    "title": "Engineering Mathematics II",
+    "description": "Explores vector calculus, complex numbers, and Laplace transforms.\nJean explains theory; Cyclops maintains focus.\nEmphasizes problem-solving and accuracy.\nSupports advanced subjects like physics and networks.\nStrengthens mathematical modeling and logic.",
+    "instructorIds": [
+      48
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Engineering%20Mathematics%20II&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 241,
+        "title": "Introduction to Engineering Mathematics II",
+        "type": "text",
+        "content": "Explores vector calculus, complex numbers, and Laplace transforms.\nJean explains theory; Cyclops maintains focus.\nEmphasizes problem-solving and accuracy.\nSupports advanced subjects like physics and networks.\nStrengthens mathematical modeling and logic."
+      },
+      {
+        "id": 242,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 243,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 244,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 26,
+    "title": "Engineering Mathematics III",
+    "description": "Covers probability, statistics, and numerical methods.\nBeast ensures precision; Storm adds visualization.\nFocuses on random variables and correlation.\nApplies math in data and signal processing.\nEssential for analytics and machine learning.",
+    "instructorIds": [
+      50,
+      51
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Engineering%20Mathematics%20III&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 251,
+        "title": "Introduction to Engineering Mathematics III",
+        "type": "text",
+        "content": "Covers probability, statistics, and numerical methods.\nBeast ensures precision; Storm adds visualization.\nFocuses on random variables and correlation.\nApplies math in data and signal processing.\nEssential for analytics and machine learning."
+      },
+      {
+        "id": 252,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 253,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 254,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 27,
+    "title": "Engineering Physics",
+    "description": "Introduces laws of motion, optics, and thermodynamics.\nTony emphasizes application; Rhodey ensures discipline.\nTeaches wave mechanics and electromagnetic theory.\nApplies physics in engineering problem contexts.\nCore for mechanical and electrical systems understanding.",
+    "instructorIds": [
+      1
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Engineering%20Physics&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 261,
+        "title": "Introduction to Engineering Physics",
+        "type": "text",
+        "content": "Introduces laws of motion, optics, and thermodynamics.\nTony emphasizes application; Rhodey ensures discipline.\nTeaches wave mechanics and electromagnetic theory.\nApplies physics in engineering problem contexts.\nCore for mechanical and electrical systems understanding."
+      },
+      {
+        "id": 262,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 263,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 264,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 28,
+    "title": "Engineering Physics Laboratory",
+    "description": "Applies physics concepts through real experiments.\nCovers optics, mechanics, and electricity.\nPietro ensures speed; Vision ensures accuracy.\nEncourages precision and data-based reasoning.\nStrengthens theoretical understanding practically.",
+    "instructorIds": [
+      54,
+      5
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Engineering%20Physics%20Laboratory&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 271,
+        "title": "Introduction to Engineering Physics Laboratory",
+        "type": "text",
+        "content": "Applies physics concepts through real experiments.\nCovers optics, mechanics, and electricity.\nPietro ensures speed; Vision ensures accuracy.\nEncourages precision and data-based reasoning.\nStrengthens theoretical understanding practically."
+      },
+      {
+        "id": 272,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 273,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 274,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 29,
+    "title": "Heritage of Tamils",
+    "description": "Explores Tamil civilization, language, and contributions.\nSersi emphasizes culture; Ikaris ensures history depth.\nFocuses on literature, art, and science evolution.\nEncourages appreciation of regional heritage.\nInstills respect for identity and legacy.",
+    "instructorIds": [
+      56,
+      57
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Heritage%20of%20Tamils&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 281,
+        "title": "Introduction to Heritage of Tamils",
+        "type": "text",
+        "content": "Explores Tamil civilization, language, and contributions.\nSersi emphasizes culture; Ikaris ensures history depth.\nFocuses on literature, art, and science evolution.\nEncourages appreciation of regional heritage.\nInstills respect for identity and legacy."
+      },
+      {
+        "id": 282,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 283,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 284,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 30,
+    "title": "Indian Constitution",
+    "description": "Covers structure and values of Indian democracy.\nTeaches rights, duties, and federal framework.\nPeggy ensures discipline; Isaiah emphasizes justice.\nHighlights importance of equality and freedom.\nPromotes civic responsibility and awareness.",
+    "instructorIds": [
+      58,
+      59
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Indian%20Constitution&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 291,
+        "title": "Introduction to Indian Constitution",
+        "type": "text",
+        "content": "Covers structure and values of Indian democracy.\nTeaches rights, duties, and federal framework.\nPeggy ensures discipline; Isaiah emphasizes justice.\nHighlights importance of equality and freedom.\nPromotes civic responsibility and awareness."
+      },
+      {
+        "id": 292,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 293,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 294,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 31,
+    "title": "Operating Systems",
+    "description": "Teaches process management and memory allocation concepts.\nCovers scheduling, deadlocks, and file systems.\nUltron ensures control; Jarvis ensures balance.\nFocuses on OS design and multitasking logic.\nFoundation for software system development.",
+    "instructorIds": [
+      60,
+      61
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Operating%20Systems&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 301,
+        "title": "Introduction to Operating Systems",
+        "type": "text",
+        "content": "Teaches process management and memory allocation concepts.\nCovers scheduling, deadlocks, and file systems.\nUltron ensures control; Jarvis ensures balance.\nFocuses on OS design and multitasking logic.\nFoundation for software system development."
+      },
+      {
+        "id": 302,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 303,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 304,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 32,
+    "title": "Operating Systems Laboratory",
+    "description": "Implements OS concepts via practical coding.\nCovers process simulation and shell scripting.\nWar Machine ensures strength; Ironheart brings precision.\nEncourages debugging and resource management.\nLinks theory with real-time OS execution.",
+    "instructorIds": [
+      62
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Operating%20Systems%20Laboratory&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 311,
+        "title": "Introduction to Operating Systems Laboratory",
+        "type": "text",
+        "content": "Implements OS concepts via practical coding.\nCovers process simulation and shell scripting.\nWar Machine ensures strength; Ironheart brings precision.\nEncourages debugging and resource management.\nLinks theory with real-time OS execution."
+      },
+      {
+        "id": 312,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 313,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 314,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 33,
+    "title": "Probability and Statistics",
+    "description": "Covers probability theory, distributions, and hypothesis testing.\nAncient One provides clarity; Agatha adds logic depth.\nFocuses on real-world data analysis.\nEnables statistical modeling and prediction.\nFoundation for analytics and AI learning.",
+    "instructorIds": [
+      64,
+      65
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Probability%20and%20Statistics&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 321,
+        "title": "Introduction to Probability and Statistics",
+        "type": "text",
+        "content": "Covers probability theory, distributions, and hypothesis testing.\nAncient One provides clarity; Agatha adds logic depth.\nFocuses on real-world data analysis.\nEnables statistical modeling and prediction.\nFoundation for analytics and AI learning."
+      },
+      {
+        "id": 322,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 323,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 324,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 34,
+    "title": "Python Programming",
+    "description": "Teaches versatile programming using Python language.\nCovers data types, control flow, and OOP.\nDeadpool keeps it fun; Domino keeps it efficient.\nFocuses on automation and data handling.\nIdeal for AI, ML, and web projects.",
+    "instructorIds": [
+      66,
+      67
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Python%20Programming&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 331,
+        "title": "Introduction to Python Programming",
+        "type": "text",
+        "content": "Teaches versatile programming using Python language.\nCovers data types, control flow, and OOP.\nDeadpool keeps it fun; Domino keeps it efficient.\nFocuses on automation and data handling.\nIdeal for AI, ML, and web projects."
+      },
+      {
+        "id": 332,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 333,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 334,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 35,
+    "title": "Tamils and Technology",
+    "description": "Explores Tamil innovations in science and engineering.\nKingo promotes art; Phastos connects ancient technology.\nLinks heritage with modern inventions.\nEncourages interdisciplinary understanding.\nPromotes cultural-tech awareness.",
+    "instructorIds": [
+      68,
+      69
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Tamils%20and%20Technology&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 341,
+        "title": "Introduction to Tamils and Technology",
+        "type": "text",
+        "content": "Explores Tamil innovations in science and engineering.\nKingo promotes art; Phastos connects ancient technology.\nLinks heritage with modern inventions.\nEncourages interdisciplinary understanding.\nPromotes cultural-tech awareness."
+      },
+      {
+        "id": 342,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 343,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 344,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 36,
+    "title": "Technical English",
+    "description": "Improves English for technical writing and presentations.\nMJ ensures creativity; Gwen ensures grammar.\nCovers reports, documentation, and oral communication.\nEnhances academic and professional fluency.\nBuilds global communication competence.",
+    "instructorIds": [
+      71
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Technical%20English&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 351,
+        "title": "Introduction to Technical English",
+        "type": "text",
+        "content": "Improves English for technical writing and presentations.\nMJ ensures creativity; Gwen ensures grammar.\nCovers reports, documentation, and oral communication.\nEnhances academic and professional fluency.\nBuilds global communication competence."
+      },
+      {
+        "id": 352,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 353,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 354,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 37,
+    "title": "Universal Human Values",
+    "description": "Focuses on ethics, empathy, and life values.\nAunt May teaches compassion; Howard adds realism.\nEncourages responsible behavior and social balance.\nCovers emotional intelligence and human dignity.\nPromotes value-based leadership.",
+    "instructorIds": [
+      72,
+      73
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Universal%20Human%20Values&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 361,
+        "title": "Introduction to Universal Human Values",
+        "type": "text",
+        "content": "Focuses on ethics, empathy, and life values.\nAunt May teaches compassion; Howard adds realism.\nEncourages responsible behavior and social balance.\nCovers emotional intelligence and human dignity.\nPromotes value-based leadership."
+      },
+      {
+        "id": 362,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 363,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 364,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 38,
+    "title": "Web Application Development",
+    "description": "Covers HTML, CSS, JavaScript, and responsive design.\nMiles ensures creativity; Ned handles structure.\nStudents build dynamic web pages and APIs.\nEmphasizes UI/UX and functionality balance.\nFoundation for full-stack web development.",
+    "instructorIds": [
+      3,
+      27
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Web%20Application%20Development&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 371,
+        "title": "Introduction to Web Application Development",
+        "type": "text",
+        "content": "Covers HTML, CSS, JavaScript, and responsive design.\nMiles ensures creativity; Ned handles structure.\nStudents build dynamic web pages and APIs.\nEmphasizes UI/UX and functionality balance.\nFoundation for full-stack web development."
+      },
+      {
+        "id": 372,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 373,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 374,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 39,
+    "title": "Web Application Development Laboratory",
+    "description": "Practical creation of web apps and front-end prototypes.\nCovers interactive forms, routing, and deployment.\nSpider-Gwen ensures design; Daredevil ensures debugging.\nStudents host real-time applications.\nEnhances applied web engineering skills.",
+    "instructorIds": [
+      76,
+      77
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=Web%20Application%20Development%20Laboratory&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 381,
+        "title": "Introduction to Web Application Development Laboratory",
+        "type": "text",
+        "content": "Practical creation of web apps and front-end prototypes.\nCovers interactive forms, routing, and deployment.\nSpider-Gwen ensures design; Daredevil ensures debugging.\nStudents host real-time applications.\nEnhances applied web engineering skills."
+      },
+      {
+        "id": 382,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 383,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 384,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 40,
+    "title": "HMS – Tony Stark",
+    "description": "An in-depth look at HMS – Tony Stark, taught by experts in the field.",
+    "instructorIds": [
+      1
+    ],
+    "imageUrl": "https://ui-avatars.com/api/?name=HMS%20%E2%80%93%20Tony%20Stark&background=random&size=512&font-size=0.33&bold=true&color=fff",
+    "lessons": [
+      {
+        "id": 391,
+        "title": "Introduction to HMS – Tony Stark",
+        "type": "text",
+        "content": "An in-depth look at HMS – Tony Stark, taught by experts in the field."
+      },
+      {
+        "id": 392,
+        "title": "Core Concepts",
+        "type": "text",
+        "content": "This lesson covers the fundamental principles and core concepts. Understanding these basics is crucial for mastering the subject."
+      },
+      {
+        "id": 393,
+        "title": "Advanced Topics",
+        "type": "text",
+        "content": "Here we dive into more complex and advanced topics, building upon the foundational knowledge from previous lessons."
+      },
+      {
+        "id": 394,
+        "title": "Practical Applications",
+        "type": "text",
+        "content": "This section focuses on real-world applications and case studies."
+      }
+    ],
+    "reviews": []
+  }
+]

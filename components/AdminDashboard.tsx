@@ -1,18 +1,20 @@
 import React, { useState, useMemo } from 'react';
-import { Role, User, Course, Progress, ChatSession } from '../types';
+import { Role, User, Course, Progress, ChatSession, ClassSession } from '../types';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
-import { UserGroupIcon, AcademicCapIcon, ChartBarIcon, TrashIcon, PlusIcon, XCircleIcon, PencilIcon, ChatBubbleLeftRightIcon, SparklesIcon, EyeIcon } from './icons';
+import { UserGroupIcon, AcademicCapIcon, ChartBarIcon, TrashIcon, PlusIcon, XCircleIcon, PencilIcon, ChatBubbleLeftRightIcon, SparklesIcon, EyeIcon, BookOpenIcon } from './icons';
 import { TRADITIONAL_USER_AVATAR } from '../constants';
 import EditCourseModal from './EditCourseModal';
 import ChatWindow from './ChatWindow';
 import { generateSystemReport } from '../services/geminiService';
 import UserProfileModal from './UserProfileModal';
+import FeedbackDashboard from './FeedbackDashboard';
 
 
 interface AdminDashboardProps {
     user: User;
     users: User[];
     courses: Course[];
+    classes: ClassSession[];
     progress: Progress[];
     chatSessions: ChatSession[];
     onDeleteUser: (userId: number) => void;
@@ -20,13 +22,14 @@ interface AdminDashboardProps {
     onEditCourse: (course: Course) => void;
     onChangeUserRole: (userId: number, newRole: Role) => void;
     onAddUser: (user: Omit<User, 'id' | 'enrolledCourseIds'>) => { success: boolean, message: string };
+    onAddClassSession: (classSession: Omit<ClassSession, 'id' | 'registeredStudentIds'>) => void;
     onSendMessage: (courseId: number, studentId: number, content: string, senderId: number) => void;
     onUpdateUser?: (user: User) => void; // Added for saving edits from UserProfileModal
 }
 
-type AdminTab = 'analytics' | 'users' | 'courses' | 'messages';
+type AdminTab = 'analytics' | 'users' | 'courses' | 'classes' | 'messages';
 
-const AdminDashboard: React.FC<AdminDashboardProps> = ({user, users, courses, progress, chatSessions, onDeleteUser, onDeleteCourse, onEditCourse, onChangeUserRole, onAddUser, onSendMessage, onUpdateUser}) => {
+const AdminDashboard: React.FC<AdminDashboardProps> = ({user, users, courses, classes, progress, chatSessions, onDeleteUser, onDeleteCourse, onEditCourse, onChangeUserRole, onAddUser, onAddClassSession, onSendMessage, onUpdateUser}) => {
     const [activeTab, setActiveTab] = useState<AdminTab>('analytics');
     
     // Add User Modal State
@@ -36,6 +39,19 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({user, users, courses, pr
     const [newUserPassword, setNewUserPassword] = useState('');
     const [newUserRole, setNewUserRole] = useState<Role>(Role.Instructor); // Default to Instructor for admin creation
     const [addUserError, setAddUserError] = useState('');
+
+    // Add Class State
+    const [showAddClassModal, setShowAddClassModal] = useState(false);
+    const [newClassName, setNewClassName] = useState('');
+    const [newClassStartDate, setNewClassStartDate] = useState('');
+    const [newClassCourseId, setNewClassCourseId] = useState<number | ''>('');
+    const [newClassInstructorId, setNewClassInstructorId] = useState<number | ''>('');
+    const [newClassRoom, setNewClassRoom] = useState('');
+    const [newClassCenter, setNewClassCenter] = useState('');
+    const [newClassWeekType, setNewClassWeekType] = useState<'Weekday' | 'Weekend'>('Weekday');
+    const [newClassDuration, setNewClassDuration] = useState('4 weeks');
+    const [newClassTimeOfDay, setNewClassTimeOfDay] = useState<'Morning' | 'Afternoon'>('Morning');
+    const [addClassError, setAddClassError] = useState('');
 
     // Edit Course State
     const [editingCourse, setEditingCourse] = useState<Course | null>(null);
@@ -71,6 +87,49 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({user, users, courses, pr
     const handleSaveEditedCourse = (updatedCourse: Course) => {
         onEditCourse(updatedCourse);
         setEditingCourse(null);
+    };
+
+    const handleAddClassSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setAddClassError('');
+
+        if (!newClassName || !newClassStartDate || !newClassCourseId || !newClassInstructorId || !newClassRoom || !newClassCenter) {
+            setAddClassError('Please complete all required fields.');
+            return;
+        }
+
+        const selectedCourse = courses.find(c => c.id === newClassCourseId);
+        const selectedInstructor = users.find(u => u.id === newClassInstructorId);
+        if (!selectedCourse || !selectedInstructor) {
+            setAddClassError('Selected course or instructor not found.');
+            return;
+        }
+
+        onAddClassSession({
+            className: newClassName,
+            startDate: newClassStartDate,
+            courseId: selectedCourse.id,
+            courseName: selectedCourse.title,
+            classRoom: newClassRoom,
+            center: newClassCenter,
+            instructorId: selectedInstructor.id,
+            instructorName: selectedInstructor.name,
+            weekType: newClassWeekType,
+            duration: newClassDuration,
+            timeOfDay: newClassTimeOfDay
+        });
+
+        setShowAddClassModal(false);
+        setNewClassName('');
+        setNewClassStartDate('');
+        setNewClassCourseId('');
+        setNewClassInstructorId('');
+        setNewClassRoom('');
+        setNewClassCenter('');
+        setNewClassWeekType('Weekday');
+        setNewClassDuration('4 weeks');
+        setNewClassTimeOfDay('Morning');
+        setAddClassError('');
     };
 
     const handleAddUserSubmit = (e: React.FormEvent) => {
@@ -482,6 +541,56 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({user, users, courses, pr
         </div>
     );
 
+    const renderClassManagement = () => (
+        <div className="space-y-6 animate-fade-in">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
+                <div>
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-white">Class Sessions</h3>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Create new classes and monitor student registrations.</p>
+                </div>
+                <button
+                    onClick={() => setShowAddClassModal(true)}
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 transition-colors shadow-sm"
+                >
+                    <PlusIcon className="w-4 h-4" />
+                    New Class
+                </button>
+            </div>
+            <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-x-auto">
+                <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                    <thead className="bg-gray-50 dark:bg-gray-700/50">
+                        <tr>
+                            <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-300 uppercase tracking-wider">Class Name</th>
+                            <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-300 uppercase tracking-wider">Course</th>
+                            <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-300 uppercase tracking-wider">Instructor</th>
+                            <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-300 uppercase tracking-wider">Center</th>
+                            <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-300 uppercase tracking-wider">Start</th>
+                            <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-300 uppercase tracking-wider">Room</th>
+                            <th className="px-4 py-3 text-right text-xs font-bold text-gray-500 dark:text-gray-300 uppercase tracking-wider">Registered</th>
+                        </tr>
+                    </thead>
+                    <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                        {classes.length > 0 ? classes.map(cls => (
+                            <tr key={cls.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
+                                <td className="px-4 py-4 text-sm font-semibold text-gray-900 dark:text-white">{cls.className}</td>
+                                <td className="px-4 py-4 text-sm text-gray-600 dark:text-gray-300">{cls.courseName}</td>
+                                <td className="px-4 py-4 text-sm text-gray-600 dark:text-gray-300">{cls.instructorName}</td>
+                                <td className="px-4 py-4 text-sm text-gray-600 dark:text-gray-300">{cls.center}</td>
+                                <td className="px-4 py-4 text-sm text-gray-600 dark:text-gray-300">{cls.startDate}</td>
+                                <td className="px-4 py-4 text-sm text-gray-600 dark:text-gray-300">{cls.classRoom}</td>
+                                <td className="px-4 py-4 text-right text-sm font-bold text-gray-900 dark:text-white">{cls.registeredStudentIds.length}</td>
+                            </tr>
+                        )) : (
+                            <tr>
+                                <td colSpan={7} className="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400">No classes have been created yet.</td>
+                            </tr>
+                        )}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    );
+
     const renderMessages = () => (
         <div className="space-y-6 animate-fade-in">
             <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200">Support Inbox</h3>
@@ -572,6 +681,13 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({user, users, courses, pr
                 <span>Courses</span>
             </button>
             <button
+                onClick={() => setActiveTab('classes')}
+                className={`group inline-flex items-center py-4 px-1 border-b-2 font-bold text-sm whitespace-nowrap transition-colors ${activeTab === 'classes' ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300'}`}
+            >
+                <BookOpenIcon className={`-ml-0.5 mr-2 h-5 w-5 ${activeTab === 'classes' ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-400 group-hover:text-gray-500'}`} />
+                <span>Classes</span>
+            </button>
+            <button
                 onClick={() => setActiveTab('messages')}
                 className={`group inline-flex items-center py-4 px-1 border-b-2 font-bold text-sm whitespace-nowrap transition-colors ${activeTab === 'messages' ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300'}`}
             >
@@ -583,12 +699,20 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({user, users, courses, pr
       </div>
 
       {/* Tab Content */}
-      <div className="mt-8">
-          {activeTab === 'analytics' && renderAnalytics()}
-          {activeTab === 'users' && renderUserManagement()}
-          {activeTab === 'courses' && renderCourseManagement()}
-          {activeTab === 'messages' && renderMessages()}
-      </div>
+            <div className="mt-8">
+                    {activeTab === 'analytics' && (
+                        <div className="space-y-6">
+                            {renderAnalytics()}
+                            <div className="bg-white dark:bg-gray-800 rounded-xl border p-6">
+                                <FeedbackDashboard />
+                            </div>
+                        </div>
+                    )}
+                    {activeTab === 'users' && renderUserManagement()}
+                    {activeTab === 'courses' && renderCourseManagement()}
+                    {activeTab === 'classes' && renderClassManagement()}
+                    {activeTab === 'messages' && renderMessages()}
+            </div>
 
       {/* Add User Modal */}
       {showAddUserModal && (
@@ -664,6 +788,127 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({user, users, courses, pr
             onClose={() => setEditingCourse(null)} 
             onSave={handleSaveEditedCourse} 
           />
+      )}
+
+      {showAddClassModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
+              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 w-full max-w-2xl transform transition-all scale-100">
+                  <div className="flex justify-between items-center mb-6">
+                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Create New Class Session</h3>
+                      <button onClick={() => setShowAddClassModal(false)} className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors">
+                          <XCircleIcon className="w-6 h-6" />
+                      </button>
+                  </div>
+                  <form onSubmit={handleAddClassSubmit} className="grid gap-4 grid-cols-1 md:grid-cols-2">
+                      <div>
+                          <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">Class Name</label>
+                          <input
+                              value={newClassName}
+                              onChange={(e) => setNewClassName(e.target.value)}
+                              className="w-full rounded-lg border border-gray-300 dark:border-gray-600 p-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                              required
+                          />
+                      </div>
+                      <div>
+                          <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">Course</label>
+                          <select
+                              value={newClassCourseId}
+                              onChange={(e) => setNewClassCourseId(Number(e.target.value) || '')}
+                              className="w-full rounded-lg border border-gray-300 dark:border-gray-600 p-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                              required
+                          >
+                              <option value="">Select course</option>
+                              {courses.map(course => (
+                                  <option key={course.id} value={course.id}>{course.title}</option>
+                              ))}
+                          </select>
+                      </div>
+                      <div>
+                          <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">Instructor</label>
+                          <select
+                              value={newClassInstructorId}
+                              onChange={(e) => setNewClassInstructorId(Number(e.target.value) || '')}
+                              className="w-full rounded-lg border border-gray-300 dark:border-gray-600 p-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                              required
+                          >
+                              <option value="">Select instructor</option>
+                              {users.filter(u => u.role === Role.Instructor).map(instr => (
+                                  <option key={instr.id} value={instr.id}>{instr.name}</option>
+                              ))}
+                          </select>
+                      </div>
+                      <div>
+                          <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">Start Date</label>
+                          <input
+                              type="date"
+                              value={newClassStartDate}
+                              onChange={(e) => setNewClassStartDate(e.target.value)}
+                              className="w-full rounded-lg border border-gray-300 dark:border-gray-600 p-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                              required
+                          />
+                      </div>
+                      <div>
+                          <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">Classroom</label>
+                          <input
+                              value={newClassRoom}
+                              onChange={(e) => setNewClassRoom(e.target.value)}
+                              className="w-full rounded-lg border border-gray-300 dark:border-gray-600 p-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                              required
+                          />
+                      </div>
+                      <div>
+                          <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">Center</label>
+                          <input
+                              value={newClassCenter}
+                              onChange={(e) => setNewClassCenter(e.target.value)}
+                              className="w-full rounded-lg border border-gray-300 dark:border-gray-600 p-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                              required
+                          />
+                      </div>
+                      <div>
+                          <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">Week Type</label>
+                          <select
+                              value={newClassWeekType}
+                              onChange={(e) => setNewClassWeekType(e.target.value as 'Weekday' | 'Weekend')}
+                              className="w-full rounded-lg border border-gray-300 dark:border-gray-600 p-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                          >
+                              <option value="Weekday">Weekday</option>
+                              <option value="Weekend">Weekend</option>
+                          </select>
+                      </div>
+                      <div>
+                          <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">Duration</label>
+                          <input
+                              value={newClassDuration}
+                              onChange={(e) => setNewClassDuration(e.target.value)}
+                              className="w-full rounded-lg border border-gray-300 dark:border-gray-600 p-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                          />
+                      </div>
+                      <div>
+                          <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">Time of Day</label>
+                          <select
+                              value={newClassTimeOfDay}
+                              onChange={(e) => setNewClassTimeOfDay(e.target.value as 'Morning' | 'Afternoon')}
+                              className="w-full rounded-lg border border-gray-300 dark:border-gray-600 p-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                          >
+                              <option value="Morning">Morning</option>
+                              <option value="Afternoon">Afternoon</option>
+                          </select>
+                      </div>
+                      <div className="md:col-span-2">
+                          {addClassError && <p className="text-red-500 text-sm mb-2">{addClassError}</p>}
+                          <div className="flex justify-end gap-3 mt-2">
+                              <button type="button" onClick={() => setShowAddClassModal(false)} className="px-5 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+                                  Cancel
+                              </button>
+                              <button type="submit" className="px-5 py-2.5 bg-indigo-600 text-white rounded-lg font-bold hover:bg-indigo-700 transition-colors">
+                                  Save Class
+                              </button>
+                          </div>
+                      </div>
+                  </form>
+              </div>
+          </div>
       )}
 
       {/* View User Profile Modal (Admin Mode) */}

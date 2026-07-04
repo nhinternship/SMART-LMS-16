@@ -20,8 +20,8 @@ const Header: React.FC<HeaderProps> = ({ user, onLogout, onShowProfile, onShowPr
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-3 cursor-pointer" onClick={onShowProfile}>
-            <img src={APP_LOGO_AVATAR} alt="Smart LMS Logo" className="h-10 w-10 object-contain" />
-            <h1 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white tracking-tight">Smart LMS</h1>
+            <img src={APP_LOGO_AVATAR} alt="New Horizons" className="h-9 w-auto object-contain" />
+            <h1 className="hidden sm:block text-sm font-bold text-gray-500 dark:text-gray-400 tracking-tight border-l border-gray-300 dark:border-gray-700 pl-3">Learning Management System</h1>
           </div>
           <div className="flex items-center space-x-4">
              {/* Server Status Indicator */}
@@ -75,7 +75,11 @@ const Header: React.FC<HeaderProps> = ({ user, onLogout, onShowProfile, onShowPr
               />
               <div className="text-right">
                 <p className="text-sm font-bold text-gray-900 dark:text-white leading-tight">{user.displayName || user.name.split(' (')[0]}</p>
-                <p className="text-xs text-gray-600 dark:text-gray-400 font-semibold">{user.role}</p>
+                <span className={`inline-block text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full ${
+                  user.role === Role.Admin ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300' :
+                  user.role === Role.Instructor ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300' :
+                  'bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300'
+                }`}>{user.role}</span>
               </div>
             </div>
 

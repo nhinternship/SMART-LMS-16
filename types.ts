@@ -59,6 +59,22 @@ export interface Course {
   reviews: Review[];
 }
 
+export interface ClassSession {
+  id: number;
+  className: string;
+  startDate: string;
+  courseId: number;
+  courseName: string;
+  classRoom: string;
+  center: string;
+  instructorId: number;
+  instructorName: string;
+  weekType: 'Weekday' | 'Weekend';
+  duration: string;
+  timeOfDay: 'Morning' | 'Afternoon';
+  registeredStudentIds: number[];
+}
+
 export interface Progress {
   userId: number;
   courseId: number;
@@ -93,6 +109,16 @@ export interface LearningInsight {
   areasForImprovement: string[];
   recommendedActions: string[];
   overallProgressSummary: string;
+}
+
+export interface WeeklyLog {
+  id: string;
+  courseId: number;
+  weekNumber: number;
+  hoursLogged: number;
+  modulesCoveredThisWeek: number[];
+  challenges: string;
+  submittedAt: string;
 }
 
 export enum QueryStatus {

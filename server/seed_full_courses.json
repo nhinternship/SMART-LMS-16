@@ -1,0 +1,266 @@
+[
+  {
+    "id": 200,
+    "title": "ICT Fundamentals",
+    "description": "ICT Fundamentals",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 201,
+    "title": "Networking - CompTIA N+",
+    "description": "Networking - CompTIA N+",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 202,
+    "title": "Networking - CCNA",
+    "description": "Networking - CCNA",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 203,
+    "title": "Networking - CCNP",
+    "description": "Networking - CCNP",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 204,
+    "title": "Cyber Security - CompTIA Security+",
+    "description": "Cyber Security - CompTIA Security+",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 205,
+    "title": "Cyber Security - CompTIA Pen Test+",
+    "description": "Cyber Security - CompTIA Pen Test+",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 206,
+    "title": "Cyber Security - CompTIA SecAI+",
+    "description": "Cyber Security - CompTIA SecAI+",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 207,
+    "title": "Cyber Security - CEH v13 AI",
+    "description": "Cyber Security - CEH v13 AI",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 208,
+    "title": "Cyber Security - CISM",
+    "description": "Cyber Security - CISM",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 209,
+    "title": "Cyber Security - CISSP",
+    "description": "Cyber Security - CISSP",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 210,
+    "title": "CompTIA A+",
+    "description": "CompTIA A+",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 211,
+    "title": "ITIL Foundation",
+    "description": "ITIL Foundation",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 212,
+    "title": "CRM (MS Dynamics)",
+    "description": "CRM (MS Dynamics)",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 213,
+    "title": "Office 365",
+    "description": "Office 365",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 214,
+    "title": "Graphics & Multimedia - Graphics Design & Video Editing",
+    "description": "Graphics & Multimedia - Graphics Design & Video Editing",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 215,
+    "title": "Graphics & Multimedia - Advanced Video Editing",
+    "description": "Graphics & Multimedia - Advanced Video Editing",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 216,
+    "title": "UI/UX (Product) Design",
+    "description": "UI/UX (Product) Design",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 217,
+    "title": "Web Design",
+    "description": "Web Design",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 218,
+    "title": "Excel Analytics & Presentation",
+    "description": "Excel Analytics & Presentation",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 219,
+    "title": "Data Analysis",
+    "description": "Data Analysis",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 220,
+    "title": "Cloud - Azure",
+    "description": "Cloud - Azure",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 221,
+    "title": "Cloud - AWS",
+    "description": "Cloud - AWS",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 222,
+    "title": "Python Programming",
+    "description": "Python Programming",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 223,
+    "title": "Microsoft Technology (C#)",
+    "description": "Microsoft Technology (C#)",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 224,
+    "title": "Java Technology",
+    "description": "Java Technology",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 225,
+    "title": "Full Stack Web Development",
+    "description": "Full Stack Web Development",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 226,
+    "title": "Full Stack Software Development",
+    "description": "Full Stack Software Development",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 227,
+    "title": "Mobile Application Development",
+    "description": "Mobile Application Development",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 228,
+    "title": "Blockchain",
+    "description": "Blockchain",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 229,
+    "title": "E-Business - Digital Marketing & Analytics",
+    "description": "E-Business - Digital Marketing & Analytics",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 230,
+    "title": "E-Business - Project Management Professional",
+    "description": "E-Business - Project Management Professional",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 231,
+    "title": "E-Business - Scrum & More",
+    "description": "E-Business - Scrum & More",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  },
+  {
+    "id": 232,
+    "title": "AI for Accounting & Finance",
+    "description": "AI for Accounting & Finance",
+    "instructorIds": [],
+    "imageUrl": "",
+    "lessons": []
+  }
+]

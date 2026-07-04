@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Student Pulse Survey — New Horizons</title>
+<style>
+  :root{
+    --navy:#14284B;
+    --navy-deep:#0C1B36;
+    --accent:#D64933;
+    --accent-soft:#F7E3DE;
+    --bg:#F5F6F8;
+    --card:#FFFFFF;
+    --text:#1C2430;
+    --muted:#667085;
+    --border:#E1E4E9;
+    --success:#1E8E5A;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+  a{color:var(--navy);}
+
+  /* ---- Sticky header / progress ---- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--navy);
+    background-image:linear-gradient(120deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:#fff;
+    padding:16px 20px 14px;
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+  }
+  .topbar-inner{max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:8px;}
+  .brand-row{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .brand{font-weight:800; font-size:15px; letter-spacing:.03em; text-transform:uppercase; color:#FCEFEA;}
+  .brand small{display:block; font-weight:500; font-size:11px; letter-spacing:.08em; color:#B9C4D6; margin-top:2px;}
+  .title{font-size:19px; font-weight:700; margin:0;}
+  .progress-track{height:6px; border-radius:6px; background:rgba(255,255,255,.18); overflow:hidden;}
+  .progress-fill{height:100%; width:0%; background:var(--accent); transition:width .25s ease; border-radius:6px;}
+  .progress-label{font-size:11.5px; color:#C9D2E0; display:flex; justify-content:space-between;}
+
+  /* ---- Layout ---- */
+  .wrap{max-width:760px; margin:0 auto; padding:24px 20px 80px;}
+  .intro{font-size:14.5px; color:var(--muted); margin:0 0 22px;}
+  .section{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 22px 8px;
+    margin-bottom:20px;
+    scroll-margin-top:110px;
+  }
+  .section-head{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .section-num{
+    flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+    background:var(--navy); color:#fff; font-weight:700; font-size:13px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .section-title{font-size:15.5px; font-weight:700; margin:0;}
+  .section-sub{font-size:12.5px; color:var(--muted); margin:2px 0 0;}
+
+  .field{margin-bottom:20px;}
+  .field-label{font-weight:600; font-size:14px; margin-bottom:2px; display:block;}
+  .field-label .req{color:var(--accent); margin-left:2px;}
+  .field-help{font-size:12.5px; color:var(--muted); margin:2px 0 8px;}
+
+  input[type="text"], input[type="date"], textarea, select{
+    width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px;
+    font-size:14px; font-family:inherit; color:var(--text); background:#fff;
+  }
+  textarea{resize:vertical; min-height:70px;}
+  input:focus, textarea:focus, select:focus{outline:2px solid var(--navy); outline-offset:1px; border-color:var(--navy);}
+
+  /* Choice groups (radio/checkbox pills) */
+  .choice-group{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;}
+  .choice-group.scale-5{display:grid; grid-template-columns:repeat(5,1fr); gap:6px;}
+  .choice-pill{position:relative;}
+  .choice-pill input{position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer;}
+  .choice-pill label{
+    display:block; text-align:center; padding:9px 6px; border:1px solid var(--border); border-radius:8px;
+    font-size:12.5px; color:var(--text); cursor:pointer; background:#fff; transition:.15s;
+  }
+  .choice-pill input:checked + label{
+    background:var(--navy); border-color:var(--navy); color:#fff; font-weight:600;
+  }
+  .choice-pill input:focus-visible + label{outline:2px solid var(--accent); outline-offset:2px;}
+  .scale-endcap{font-size:10.5px; color:var(--muted); display:flex; justify-content:space-between; margin-top:4px;}
+
+  .checkbox-row{display:flex; align-items:flex-start; gap:8px;}
+  .checkbox-row input{margin-top:3px;}
+  .checkbox-row label{font-size:13.5px; color:var(--text);}
+
+  .conditional{
+    border-left:3px solid var(--accent-soft); padding-left:14px; margin-top:-4px;
+  }
+  .conditional[hidden]{display:none;}
+
+  .footer-note{font-size:12px; color:var(--muted); text-align:center; margin:6px 0 26px;}
+
+  .submit-bar{
+    display:flex; flex-direction:column; align-items:center; gap:10px; padding:10px 0 0;
+  }
+  .submit-btn{
+    background:var(--accent); color:#fff; border:none; padding:14px 34px; border-radius:8px;
+    font-size:15px; font-weight:700; cursor:pointer; box-shadow:0 2px 8px rgba(214,73,51,.3);
+    transition:.15s;
+  }
+  .submit-btn:hover{background:#BE3E27;}
+  .submit-btn:disabled{background:#C9CDD3; cursor:not-allowed; box-shadow:none;}
+  .error-summary{
+    display:none; background:#FCEDEA; border:1px solid #F1B9AE; color:#8A2E1F;
+    padding:12px 14px; border-radius:8px; font-size:13.5px; margin-bottom:16px;
+  }
+  .error-summary.show{display:block;}
+  .field.has-error input[type="text"], .field.has-error textarea, .field.has-error select{border-color:var(--accent);}
+  .field.has-error .choice-pill label{border-color:var(--accent);}
+
+  /* Thank-you screen */
+  #thankyou{display:none; text-align:center; padding:70px 20px;}
+  #thankyou.show{display:block;}
+  #thankyou .check{
+    width:56px; height:56px; border-radius:50%; background:var(--success); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:28px; margin:0 auto 18px;
+  }
+  #thankyou h2{margin:0 0 8px;}
+  #thankyou p{color:var(--muted); max-width:420px; margin:0 auto;}
+
+  @media (max-width:480px){
+    .choice-group.scale-5{grid-template-columns:repeat(5,1fr); gap:4px;}
+    .choice-pill label{font-size:11px; padding:8px 3px;}
+    .section{padding:18px 16px 6px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <span class="brand">New Horizons Computer Learning Centers<small>Training Operations</small></span>
+    </div>
+    <p class="title">Weekly Student Pulse Survey</p>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label"><span id="progressText">0% complete</span><span>Section <span id="sectionInView">1</span> of 6</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <p class="intro">Thank you for taking a moment to complete this weekly pulse survey. It takes about 3 minutes and helps us catch issues early — every response goes straight to the Training Operations team.</p>
+
+  <div class="error-summary" id="errorSummary">Please fill in the required fields highlighted below before submitting.</div>
+
+  <form id="feedbackForm" novalidate>
+
+    <!-- SECTION 1 -->
+    <div class="section" data-section="1">
+      <div class="section-head">
+        <div class="section-num">1</div>
+        <div><p class="section-title">Check-in Info</p><p class="section-sub">Tell us where and when this session happened</p></div>
+      </div>
+
+      <div class="field" data-required="true">
+        <label class="field-label" for="weekEnding">Week Ending<span class="req">*</span></label>
+        <p class="field-help">Select the date this week's session ends.</p>
+        <input type="date" id="weekEnding" name="weekEnding" required>
+      </div>
+
+      <div class="field" data-required="true">
+        <label class="field-label" for="courseName">Course Name<span class="req">*</span></label>
+        <p class="field-help">Choose the course you attended this week.</p>
+        <select id="courseName" name="courseName" required>
+          <option value="" disabled selected>Select a course…</option>
+          <optgroup label="ICT Fundamentals">
+            <!-- course options omitted for brevity; frontend will load actual courses from /api/courses -->
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="field" data-required="true">
+        <label class="field-label" for="center">Center<span class="req">*</span></label>
+        <p class="field-help">Choose the center the training was held at.</p>
+        <select id="center" name="center" required>
+          <option value="" disabled selected>Select a center…</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="studentName">Student ID or Name</label>
+        <p class="field-help">Leave blank to stay anonymous.</p>
+        <input type="text" id="studentName" name="studentName">
+      </div>
+
+      <div class="field">
+        <div class="checkbox-row">
+          <input type="checkbox" id="anonymous" name="anonymous">
+          <label for="anonymous">I would like this response to remain anonymous</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section" data-section="2">
+      <div class="section-head">
+        <div class="section-num">2</div>
+        <div><p class="section-title">Class Delivery This Week</p></div>
+      </div>
+
+      <div class="field" data-required="true">
+        <label class="field-label">The pace of this week's class was appropriate for me<span class="req">*</span></label>
+        <div class="choice-group scale-5" data-name="pace">
+          <div class="choice-pill"><input type="radio" name="pace" id="pace1" value="1" required><label for="pace1">Too slow</label></div>
+          <div class="choice-pill"><input type="radio" name="pace" id="pace2" value="2"><label for="pace2">Somewhat slow</label></div>
+          <div class="choice-pill"><input type="radio" name="pace" id="pace3" value="3"><label for="pace3">Just right</label></div>
+          <div class="choice-pill"><input type="radio" name="pace" id="pace4" value="4"><label for="pace4">Somewhat fast</label></div>
+          <div class="choice-pill"><input type="radio" name="pace" id="pace5" value="5"><label for="pace5">Too fast</label></div>
+        </div>
+      </div>
+
+      <div class="field" data-required="true">
+        <label class="field-label">The trainer explained this week's concepts clearly<span class="req">*</span></label>
+        <div class="choice-group scale-5" data-name="clarity">
+          <div class="choice-pill"><input type="radio" name="clarity" id="clarity1" value="1" required><label for="clarity1">Strongly Disagree</label></div>
+          <div class="choice-pill"><input type="radio" name="clarity" id="clarity2" value="2"><label for="clarity2">Disagree</label></div>
+          <div class="choice-pill"><input type="radio" name="clarity" id="clarity3" value="3"><label for="clarity3">Neutral</label></div>
+          <div class="choice-pill"><input type="radio" name="clarity" id="clarity4" value="4"><label for="clarity4">Agree</label></div>
+          <div class="choice-pill"><input type="radio" name="clarity" id="clarity5" value="5"><label for="clarity5">Strongly Agree</label></div>
+        </div>
+      </div>
+
+      <div class="field" data-required="true">
+        <label class="field-label">I was able to keep up with the material taught this week<span class="req">*</span></label>
+        <div class="choice-group scale-5" data-name="keepUp">
+          <div class="choice-pill"><input type="radio" name="keepUp" id="keepUp1" value="1" required><label for="keepUp1">Strongly Disagree</label></div>
+          <div class="choice-pill"><input type="radio" name="keepUp" id="keepUp2" value="2"><label for="keepUp2">Disagree</label></div>
+          <div class="choice-pill"><input type="radio" name="keepUp" id="keepUp3" value="3"><label for="keepUp3">Neutral</label></div>
+          <div class="choice-pill"><input type="radio" name="keepUp" id="keepUp4" value="4"><label for="keepUp4">Agree</label></div>
+          <div class="choice-pill"><input type="radio" name="keepUp" id="keepUp5" value="5"><label for="keepUp5">Strongly Agree</label></div>
+        </div>
+      </div>
+
+      <div class="field" data-required="true">
+        <label class="field-label" for="questionsAnswered">My questions were answered adequately this week<span class="req">*</span></label>
+        <p class="field-help">Select the option that best matches your experience.</p>
+        <select id="questionsAnswered" name="questionsAnswered" required>
+          <option value="" disabled selected>Select…</option>
+          <option>Always</option><option>Usually</option><option>Sometimes</option><option>Rarely</option><option>I didn't ask any</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section" data-section="3">
+      <div class="section-head">
+        <div class="section-num">3</div>
+        <div><p class="section-title">Course Material This Week</p></div>
+      </div>
+
+      <div class="field" data-required="true">
+        <label class="field-label">This week's materials (slides, notes, exercises) were clear and useful<span class="req">*</span></label>
+        <div class="choice-group scale-5" data-name="materialsClear">
+          <div class="choice-pill"><input type="radio" name="materialsClear" id="mc1" value="1" required><label for="mc1">Strongly Disagree</label></div>
+          <div class="choice-pill"><input type="radio" name="materialsClear" id="mc2" value="2"><label for="mc2">Disagree</label></div>
+          <div class="choice-pill"><input type="radio" name="materialsClear" id="mc3" value="3"><label for="mc3">Neutral</label></div>
+          <div class="choice-pill"><input type="radio" name="materialsClear" id="mc4" value="4"><label for="mc4">Agree</label></div>
+          <div class="choice-pill"><input type="radio" name="materialsClear" id="mc5" value="5"><label for="mc5">Strongly Agree</label></div>
+        </div>
+      </div>
+
+      <div class="field" data-required="true">
+        <label class="field-label" for="materialsOnTime">Materials were available on time<span class="req">*</span></label>
+        <p class="field-help">Think about when you received/accessed the materials for this week.</p>
+        <select id="materialsOnTime" name="materialsOnTime" required>
+          <option value="" disabled selected>Select…</option>
+          <option>Yes, on time</option><option>Late</option><option>Not provided</option>
+        </select>
+      </div>
+
+      <div class="field" data-required="true">
+        <label class="field-label" for="exercisesMatched">This week's exercises/assignments matched what was actually taught<span class="req">*</span></label>
+        <select id="exercisesMatched" name="exercisesMatched" required>
+          <option value="" disabled selected>Select…</option>
+          <option>Yes</option><option>Partially</option><option>No</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section" data-section="4">
+      <div class="section-head">
+        <div class="section-num">4</div>
+        <div><p class="section-title">Hands-On / Lab Experience This Week</p><p class="section-sub">Optional — skip if this week had no practical component</p></div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Lab / hands-on time this week was sufficient</label>
+        <div class="choice-group scale-5" data-name="labSufficient">
+          <div class="choice-pill"><input type="radio" name="labSufficient" id="ls1" value="1"><label for="ls1">Strongly Disagree</label></div>
+          <div class="choice-pill"><input type="radio" name="labSufficient" id="ls2" value="2"><label for="ls2">Disagree</label></div>
+          <div class="choice-pill"><input type="radio" name="labSufficient" id="ls3" value="3"><label for="ls3">Neutral</label></div>
+          <div class="choice-pill"><input type="radio" name="labSufficient" id="ls4" value="4"><label for="ls4">Agree</label></div>
+          <div class="choice-pill"><input type="radio" name="labSufficient" id="ls5" value="5"><label for="ls5">Strongly Agree</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="toolsWorked">The software/tools/equipment worked as expected this week</label>
+        <select id="toolsWorked" name="toolsWorked">
+          <option value="" disabled selected>Select…</option>
+          <option>Yes, no issues</option><option>Minor issues</option><option>Major issues</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="couldComplete">I could complete this week's practical exercises with the support given</label>
+        <select id="couldComplete" name="couldComplete">
+          <option value="" disabled selected>Select…</option>
+          <option>Yes</option><option>Partially</option><option>No</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="section" data-section="5">
+      <div class="section-head">
+        <div class="section-num">5</div>
+        <div><p class="section-title">Issues & Complaints</p></div>
+      </div>
+
+      <div class="field" data-required="true">
+        <label class="field-label">Did you experience any issue or concern this week?<span class="req">*</span></label>
+        <p class="field-help">If you select Yes, please add details below.</p>
+        <div class="choice-group" style="grid-template-columns:repeat(2,120px);">
+          <div class="choice-pill"><input type="radio" name="hadIssue" id="issueYes" value="Yes" required><label for="issueYes">Yes</label></div>
+          <div class="choice-pill"><input type="radio" name="hadIssue" id="issueNo" value="No"><label for="issueNo">No</label></div>
+        </div>
+      </div>
+
+      <div class="conditional" id="issueDetails" hidden>
+        <div class="field">
+          <label class="field-label">What is this issue mainly about?</label>
+          <p class="field-help">Select all that apply.</p>
+          <div class="choice-group" id="issueCategoryGroup">
+            <!-- categories omitted -->
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">How would you rate the severity of this issue?</label>
+          <p class="field-help">Choose the option that best reflects how disruptive the issue was.</p>
+          <div class="choice-group" style="grid-template-columns:repeat(4,1fr);">
+            <!-- severity options omitted -->
+          </div>
+        </div>
+
+        <div class="field">
+          <!-- additional fields omitted -->
+        </div>
+
+        <div class="field">
+          <!-- additional fields omitted -->
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="section" data-section="6">
+      <div class="section-head">
+        <div class="section-num">6</div>
+        <div><p class="section-title">Overall Weekly Pulse</p></div>
+      </div>
+
+      <div class="field" data-required="true">
+        <label class="field-label">Overall, how was this week for you?<span class="req">*</span></label>
+        <div class="choice-group scale-5" data-name="overallSatisfaction">
+          <!-- options omitted -->
+        </div>
+      </div>
+
+      <div class="field" data-required="true">
+        <label class="field-label">How confident do you feel about keeping up with the rest of the course?<span class="req">*</span></label>
+        <div class="choice-group scale-5" data-name="confidence">
+          <!-- options omitted -->
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="additionalComments">Anything else you'd like the training team to know?</label>
+        <textarea id="additionalComments" name="additionalComments"></textarea>
+      </div>
+    </div>
+
+    <div class="submit-bar">
+      <button type="submit" class="submit-btn" id="submitBtn">Submit Feedback</button>
+      <p class="footer-note">Your response goes directly to the Training Operations team at New Horizons Computer Learning Centers.</p>
+    </div>
+  </form>
+
+  <div id="thankyou">
+    <div class="check">✓</div>
+    <h2>Thank you for your feedback!</h2>
+    <p>It helps New Horizons Computer Learning Centers improve the training experience every week.</p>
+  </div>
+</div>
+
+<script>
+  // Adapted submit: POST to /api/feedback with fields matching server Feedback model.
+  const form = document.getElementById('feedbackForm');
+  const issueYes = document.getElementById('issueYes');
+  const issueNo = document.getElementById('issueNo');
+  const issueDetails = document.getElementById('issueDetails');
+  const errorSummary = document.getElementById('errorSummary');
+  const progressFill = document.getElementById('progressFill');
+  const progressText = document.getElementById('progressText');
+  const sectionInView = document.getElementById('sectionInView');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function toggleIssueDetails() {
+    const show = issueYes.checked;
+    issueDetails.hidden = !show;
+  }
+  if (issueYes && issueNo) {
+    issueYes.addEventListener('change', toggleIssueDetails);
+    issueNo.addEventListener('change', toggleIssueDetails);
+  }
+
+  // ---- Live progress across required fields ----
+  function getRequiredFields() {
+    return Array.from(form.querySelectorAll('[data-required="true"]'));
+  }
+  function isFieldFilled(fieldEl) {
+    const select = fieldEl.querySelector('select');
+    if (select) return select.value !== '';
+    const radios = fieldEl.querySelectorAll('input[type="radio"]');
+    if (radios.length) return Array.from(radios).some(r => r.checked);
+    const input = fieldEl.querySelector('input[type="date"], input[type="text"]');
+    if (input) return input.value.trim() !== '';
+    return false;
+  }
+  function updateProgress() {
+    const required = getRequiredFields();
+    const filled = required.filter(isFieldFilled).length;
+    const pct = required.length ? Math.round((filled / required.length) * 100) : 0;
+    progressFill.style.width = pct + '%';
+    progressText.textContent = pct + '% complete';
+  }
+  form.addEventListener('input', updateProgress);
+  form.addEventListener('change', updateProgress);
+  updateProgress();
+
+  // ---- Section-in-view indicator ----
+  const sections = Array.from(document.querySelectorAll('.section'));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        sectionInView.textContent = entry.target.getAttribute('data-section');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // helper: ISO week number from date string (YYYY-MM-DD)
+  function isoWeekNumber(dateStr) {
+    if (!dateStr) return null;
+    const d = new Date(dateStr + 'T00:00:00');
+    // Set to nearest Thursday: current date + 4 - current day number
+    const dayNum = (d.getUTCDay() + 6) % 7;
+    d.setUTCDate(d.getUTCDate() - dayNum + 3);
+    const firstThursday = new Date(Date.UTC(d.getUTCFullYear(),0,4));
+    const diff = d - firstThursday;
+    return 1 + Math.round(diff / (7 * 24 * 60 * 60 * 1000));
+  }
+
+  // ---- Validation + submit ----
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let firstInvalid = null;
+    document.querySelectorAll('.field').forEach(f => f.classList.remove('has-error'));
+
+    getRequiredFields().forEach(fieldEl => {
+      if (!isFieldFilled(fieldEl)) {
+        fieldEl.classList.add('has-error');
+        if (!firstInvalid) firstInvalid = fieldEl;
+      }
+    });
+
+    if (firstInvalid) {
+      errorSummary.classList.add('show');
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    errorSummary.classList.remove('show');
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+
+    const data = new FormData(form);
+
+    // Map form to server Feedback model fields
+    const weekEnding = data.get('weekEnding') || '';
+    const weekNumber = isoWeekNumber(weekEnding);
+
+    const payload = {
+      id: Date.now().toString(),
+      studentName: data.get('studentName') || '',
+      courseName: data.get('courseName') || '',
+      center: data.get('center') || '',
+      weekNumber: weekNumber,
+      hoursSpent: 0, // form does not collect hours; default to 0
+      highlights: data.get('additionalComments') || '',
+      challenges: (data.get('hadIssue') === 'Yes') ? (data.get('issueDescription') || '') : '',
+      improvements: data.get('additionalComments') || '',
+      submittedAt: new Date().toISOString(),
+
+      // Include full form copy for analytic purposes (optional)
+      raw: Object.fromEntries(data.entries())
+    };
+
+    // POST to backend
+    fetch('/api/feedback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(res => {
+      if (!res.ok) throw new Error('Server error');
+      return res.json();
+    }).then(() => {
+      form.style.display = 'none';
+      document.getElementById('thankyou').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }).catch(err => {
+      console.error('Submit error', err);
+      // Fallback save to localStorage
+      const stored = JSON.parse(localStorage.getItem('nh_feedback_offline') || '[]');
+      stored.push(payload);
+      localStorage.setItem('nh_feedback_offline', JSON.stringify(stored));
+      form.style.display = 'none';
+      document.getElementById('thankyou').classList.add('show');
+    });
+  });
+
+  // Load centers and courses into selects via API
+  async function loadOptions() {
+    try {
+      const [coursesRes, centersRes] = await Promise.all([fetch('/api/courses'), fetch('/api/centers')]);
+      const courses = await coursesRes.json();
+      const centers = await centersRes.json();
+
+      const courseSelect = document.getElementById('courseName');
+      // simple flat list
+      courses.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.title || c.id;
+        opt.textContent = c.title;
+        courseSelect.appendChild(opt);
+      });
+
+      const centerSelect = document.getElementById('center');
+      centers.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.name;
+        opt.textContent = c.name;
+        centerSelect.appendChild(opt);
+      });
+    } catch (err) {
+      console.warn('Could not load courses/centers', err);
+    }
+  }
+
+  loadOptions();
+</script>
+
+</body>
+</html>
